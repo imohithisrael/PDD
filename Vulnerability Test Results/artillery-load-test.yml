@@ -1,0 +1,51 @@
+# The same baseline load as k6-load-test.js, for teams that use Artillery (https://www.artillery.io).
+#   npx artillery run -e local security/load/artillery-load-test.yml
+# Each virtual user registers a throwaway account first, so raise AUTH_RATE_LIMIT on the test deployment.
+config:
+  target: "{{ $processEnvironment.API_URL }}"
+  environments:
+    local:
+      target: "http://localhost:5000"
+  phases:
+    - name: baseline
+      duration: 60
+      arrivalRate: 2
+      maxVusers: 100
+  defaults:
+    headers:
+      Content-Type: application/json
+  ensure:
+    thresholds:
+      - http.response_time.p95: 1500
+    conditions:
+      - expression: "http.codes.500 == 0"
+scenarios:
+  - name: Browse dashboard and log water
+    flow:
+      - post:
+          url: /api/v1/auth/register
+          json:
+            name: Artillery Tester
+            email: "art-{{ $randomString(10) }}@example.com"
+            password: Load-Passw0rd-1
+          capture:
+            - json: $.data.accessToken
+              as: token
+      - put:
+          url: /api/v1/users/profile
+          headers: { Authorization: "Bearer {{ token }}" }
+          json: { settings: { onboardingComplete: true } }
+      - loop:
+          - get: { url: "/api/v1/dashboard/overview?days=7", headers: { Authorization: "Bearer {{ token }}" } }
+          - get: { url: "/api/v1/meals?limit=20", headers: { Authorization: "Bearer {{ token }}" } }
+          - get: { url: "/api/v1/foods?q=dosa&limit=20", headers: { Authorization: "Bearer {{ token }}" } }
+          - post:
+              url: /api/v1/hydration
+              headers: { Authorization: "Bearer {{ token }}" }
+              json: { quantity: 200, unit: ml, recordedAt: "{{ $isoTimestamp() }}" }
+          - think: 1
+        count: 20
+      - delete:
+          url: /api/v1/users/account
+          headers: { Authorization: "Bearer {{ token }}" }
+          json: { password: Load-Passw0rd-1 }

@@ -1,0 +1,377 @@
+id,name,name_ta,name_hi,aliases,region,diet,category,serving,serving_g,kcal,protein_g,iron_mg,fibre_g,calcium_mg,vitamin_c_mg,fodmap,fat,spice,tags,plants
+idli,Idli,இட்லி,इडली,idly;iddli,south,vegetarian,fermented-batter,2 pieces (80 g),80,116,4,0.8,1,20,0,0,0,0,fermented;rice-lentil,rice;urad dal
+rava-idli,Rava idli,ரவா இட்லி,रवा इडली,semolina idli,south,vegetarian,wheat,2 pieces (100 g),100,180,5,0.8,1.5,40,1,1,1,0,gluten,semolina;carrot;curry leaves
+plain-dosa,Plain dosa,தோசை,डोसा,dosai;dosa,south,vegetarian,fermented-batter,1 dosa (80 g),80,133,3,0.6,0.8,15,0,0,1,0,fermented;rice-lentil,rice;urad dal
+masala-dosa,Masala dosa,மசாலா தோசை,मसाला डोसा,masala dosai,south,vegetarian,fermented-batter,1 dosa (180 g),180,300,6,1.5,3,40,8,1,2,1,fermented;rice-lentil;high-fat,rice;urad dal;potato;onion
+ghee-roast-dosa,Ghee roast dosa,நெய் ரோஸ்ட்,घी रोस्ट डोसा,ghee dosa,south,vegetarian,fermented-batter,1 dosa (100 g),100,230,4,0.7,1,20,0,0,2,0,fermented;rice-lentil;high-fat,rice;urad dal
+mysore-masala-dosa,Mysore masala dosa,மைசூர் மசாலா தோசை,मैसूर मसाला डोसा,,south,vegetarian,fermented-batter,1 dosa (200 g),200,340,7,1.8,3.5,45,10,2,2,2,fermented;rice-lentil;high-fat;spicy,rice;urad dal;potato;onion;garlic;red chilli
+rava-dosa,Rava dosa,ரவா தோசை,रवा डोसा,,south,vegetarian,wheat,1 dosa (90 g),90,200,4,0.8,1,15,1,1,2,1,gluten;refined,semolina;rice flour;onion
+egg-dosa,Egg dosa,முட்டை தோசை,अंडा डोसा,mutta dosai,south,eggetarian,fermented-batter,1 dosa (120 g),120,210,9,1.3,0.8,40,0,0,1,1,fermented;rice-lentil,rice;urad dal;onion
+set-dosa,Set dosa,செட் தோசை,सेट डोसा,,south,vegetarian,fermented-batter,3 small (150 g),150,240,6,1.2,1.5,30,0,0,1,0,fermented;rice-lentil,rice;urad dal;poha
+onion-uttapam,Onion uttapam,வெங்காய ஊத்தப்பம்,प्याज़ उत्तपम,uthappam;oothappam,south,vegetarian,fermented-batter,1 uttapam (150 g),150,230,6,1.3,2,35,5,1,1,1,fermented;rice-lentil,rice;urad dal;onion;tomato;coriander
+pesarattu,Pesarattu,பெசரட்டு,पेसरट्टू,moong dosa,south,vegan,legume,2 pieces (150 g),150,230,13,2.5,5,50,4,1,1,1,legume;high-fibre,green gram;ginger;onion
+adai,Adai,அடை,अडई,lentil dosa,south,vegan,legume,2 pieces (160 g),160,280,12,3,6,60,3,1,1,1,legume;high-fibre,rice;toor dal;chana dal;urad dal;red chilli
+neer-dosa,Neer dosa,நீர் தோசை,नीर डोसा,,south,vegan,rice,3 pieces (120 g),120,170,3,0.4,0.6,10,0,0,0,0,,rice;coconut
+appam,Appam,ஆப்பம்,अप्पम,palappam,south,vegetarian,fermented-batter,1 appam (60 g),60,120,2,0.5,0.5,10,0,0,1,0,fermented,rice;coconut
+idiyappam,Idiyappam,இடியாப்பம்,इडियप्पम,string hoppers;nool puttu,south,vegan,rice,2 pieces (100 g),100,150,3,0.5,1,10,0,0,0,0,,rice
+puttu,Puttu,புட்டு,पुट्टु,,south,vegan,rice,1 cylinder (120 g),120,220,4,0.8,2.5,15,0,0,1,0,,rice;coconut
+kadala-curry,Kadala curry,கடலை கறி,काला चना करी,black chickpea curry,south,vegan,legume,1 cup (180 g),180,240,11,4,9,70,4,2,1,2,legume;high-fibre;spicy,black chickpea;coconut;onion
+kuzhi-paniyaram,Kuzhi paniyaram,குழிப் பணியாரம்,पनियारम,paddu;appe,south,vegetarian,fermented-batter,6 pieces (120 g),120,220,5,0.9,1.5,25,2,0,1,1,fermented;rice-lentil,rice;urad dal;onion
+medu-vada,Medu vada,மெது வடை,मेदु वड़ा,ulundu vadai;vadai,south,vegan,snack,2 pieces (100 g),100,290,9,1.8,3,30,1,1,2,1,fried;legume;high-fat,urad dal;onion;pepper
+paruppu-vada,Paruppu vadai,பருப்பு வடை,मसाला वड़ा,masala vada,south,vegan,snack,2 pieces (80 g),80,250,8,2,4,30,2,2,2,2,fried;legume;high-fat,chana dal;onion;green chilli
+pongal,Ven pongal,வெண் பொங்கல்,पोंगल,khara pongal,south,vegetarian,rice,1 cup (200 g),200,250,7,1.5,2,40,0,1,2,1,high-fat,rice;moong dal;pepper;cumin
+sakkarai-pongal,Sakkarai pongal,சர்க்கரைப் பொங்கல்,मीठा पोंगल,sweet pongal,south,vegetarian,sweet,1 cup (150 g),150,320,5,1.5,1.5,40,0,1,2,0,added-sugar;high-fat,rice;moong dal;jaggery;cashew
+upma,Rava upma,உப்புமா,उपमा,uppittu;khara bath,south,vegetarian,wheat,1 cup (200 g),200,200,5,1,2,20,2,1,1,1,gluten,semolina;onion;curry leaves
+semiya-upma,Semiya upma,சேமியா உப்புமா,सेवई उपमा,vermicelli upma,south,vegetarian,wheat,1 cup (180 g),180,220,5,1,1.5,15,3,1,1,1,gluten;refined,vermicelli;onion;carrot
+kozhukattai,Kozhukattai,கொழுக்கட்டை,कोळुकट्टई,,south,vegan,rice,3 pieces (120 g),120,190,3,0.6,1.5,15,0,0,0,0,,rice flour;coconut
+pazhaya-sadam,Fermented rice (pazhaya sadam),பழைய சாதம்,पझैय सादम,pazhaya soru;neeragaram,south,vegan,fermented-rice,1 cup (200 g),200,160,3,1,1,25,2,0,0,0,fermented;probiotic,rice;shallot
+ragi-mudde,Ragi kali (ragi mudde),கேழ்வரகு களி,रागी मुद्दे,ragi ball;finger millet ball,south,vegan,millet,1 ball (150 g),150,210,4,2.5,3.5,100,0,0,0,0,millet;high-fibre,finger millet
+ragi-dosa,Ragi dosa,கேழ்வரகு தோசை,रागी डोसा,finger millet dosa,south,vegetarian,millet,1 dosa (80 g),80,120,3,1.5,2,70,0,0,1,0,fermented;millet,finger millet;urad dal
+millet-upma,Foxtail millet upma,தினை உப்புமா,कंगनी उपमा,thinai upma,south,vegetarian,millet,1 cup (200 g),200,220,6,2.5,4,25,3,0,1,1,millet;high-fibre,foxtail millet;carrot;beans;curry leaves
+kambu-koozh,Kambu koozh,கம்பங்கூழ்,बाजरा राब,pearl millet porridge,south,vegetarian,millet,1 glass (250 ml),250,150,4,2.5,3,30,1,1,0,0,millet;fermented;probiotic,pearl millet;shallot
+lemon-rice,Lemon rice,எலுமிச்சை சாதம்,नींबू चावल,chitranna,south,vegan,rice-dish,1 cup (180 g),180,260,4,0.8,1,15,8,0,1,1,,rice;lemon;peanut;curry leaves
+tamarind-rice,Tamarind rice (puliyodarai),புளியோதரை,इमली चावल,puliogare,south,vegan,rice-dish,1 cup (180 g),180,300,5,1.5,2,25,2,1,2,2,spicy;high-fat,rice;tamarind;peanut;sesame
+coconut-rice,Coconut rice,தேங்காய் சாதம்,नारियल चावल,,south,vegan,rice-dish,1 cup (180 g),180,310,4,0.8,2,15,1,0,2,1,high-fat,rice;coconut;cashew
+tomato-rice,Tomato rice,தக்காளி சாதம்,टमाटर चावल,thakkali sadam,south,vegan,rice-dish,1 cup (180 g),180,250,4,1,2,20,12,1,1,2,spicy,rice;tomato;onion;garlic
+sambar-rice,Sambar rice,சாம்பார் சாதம்,सांभर चावल,sambar sadam,south,vegan,rice-dish,1 plate (250 g),250,290,9,2.4,4.5,60,10,1,1,1,legume;vegetable,rice;toor dal;tomato;onion;tamarind
+rasam-rice,Rasam rice,ரசம் சாதம்,रसम चावल,,south,vegan,rice-dish,1 plate (250 g),250,240,5,1.4,1.5,30,10,1,0,2,spicy,rice;tomato;tamarind;pepper;garlic
+bisi-bele-bath,Bisi bele bath,பிசிபேளாபாத்,बिसी बेले भात,,south,vegetarian,rice-dish,1 cup (220 g),220,300,9,2.5,5,50,8,2,2,2,legume;spicy;vegetable,rice;toor dal;carrot;beans;tamarind
+vangi-bath,Vangi bath,வாங்கி பாத்,वांगी भात,brinjal rice,south,vegan,rice-dish,1 cup (200 g),200,270,5,1.2,3,25,3,1,1,2,spicy,rice;brinjal;peanut
+curd-rice,Curd rice,தயிர் சாதம்,दही चावल,thayir sadam;mosaranna,south,vegetarian,rice,1 cup (200 g),200,230,6,0.5,0.6,120,0,1,1,0,fermented;probiotic;dairy;lactose,rice
+sambar,Sambar,சாம்பார்,सांभर,sambhar,south,vegan,lentil-curry,1 cup (200 g),200,130,6,2,4,60,10,1,1,1,legume;vegetable,toor dal;drumstick;tomato;onion;tamarind
+rasam,Rasam,ரசம்,रसम,saaru,south,vegan,soup,1 cup (200 ml),200,50,2,1,1,25,10,0,0,2,spicy,tomato;tamarind;pepper;garlic
+mor-kuzhambu,Mor kuzhambu,மோர் குழம்பு,मोर कुझम्बु,buttermilk curry,south,vegetarian,dairy-curry,1 cup (200 g),200,140,4,0.8,1.5,120,4,1,1,1,dairy;lactose;fermented,ash gourd;coconut;green chilli
+vatha-kuzhambu,Vatha kuzhambu,வத்தக் குழம்பு,वत्त कुझम्बु,,south,vegan,lentil-curry,1/2 cup (100 g),100,110,2,1.2,2,25,2,1,1,3,spicy,tamarind;turkey berry;garlic;shallot
+kara-kuzhambu,Kara kuzhambu,காரக் குழம்பு,कारा कुझम्बु,,south,vegan,vegetable,1 cup (180 g),180,150,3,1.5,3.5,40,6,1,2,3,spicy,tamarind;shallot;garlic;brinjal
+avial,Avial,அவியல்,अवियल,aviyal,south,vegetarian,vegetable,1 cup (150 g),150,160,3,1,4,60,15,1,2,0,vegetable;dairy;lactose,drumstick;carrot;beans;raw banana;coconut
+kootu,Kootu,கூட்டு,कूटु,poricha kootu,south,vegan,vegetable,1 cup (150 g),150,130,6,1.5,4,50,8,1,1,0,legume;vegetable,moong dal;snake gourd;coconut
+keerai-masiyal,Keerai masiyal,கீரை மசியல்,साग,spinach mash;keerai kootu,south,vegan,vegetable,1 cup (150 g),150,90,4,3,4,150,25,0,1,0,vegetable;high-fibre,spinach;garlic;cumin
+beans-poriyal,Beans poriyal,பீன்ஸ் பொரியல்,बीन्स सब्ज़ी,beans thoran,south,vegan,vegetable,1 cup (100 g),100,80,2.5,1,3.5,40,10,0,1,1,vegetable,green beans;coconut;mustard seed
+carrot-poriyal,Carrot poriyal,கேரட் பொரியல்,गाजर सब्ज़ी,,south,vegan,vegetable,1 cup (100 g),100,85,1.5,0.5,3.5,35,6,1,1,0,vegetable,carrot;coconut;mustard seed
+beetroot-poriyal,Beetroot poriyal,பீட்ரூட் பொரியல்,चुकंदर सब्ज़ी,,south,vegan,vegetable,1 cup (100 g),100,90,2,1,3,25,5,1,1,0,vegetable,beetroot;coconut
+cabbage-poriyal,Cabbage poriyal,முட்டைக்கோஸ் பொரியல்,पत्ता गोभी सब्ज़ी,cabbage thoran,south,vegan,vegetable,1 cup (100 g),100,80,2,1,3,45,30,1,1,1,vegetable,cabbage;coconut;mustard seed
+potato-roast,Potato roast,உருளைக்கிழங்கு வறுவல்,आलू भुना,urulai roast;aloo fry,south,vegan,vegetable,1 cup (120 g),120,190,2.5,0.8,2.5,15,12,0,2,2,high-fat;spicy,potato;red chilli
+pachadi,Cucumber pachadi,வெள்ளரி பச்சடி,खीरा पचड़ी,,south,vegetarian,side,1/2 cup (100 g),100,60,3,0.2,0.6,110,3,1,1,1,dairy;lactose;fermented,cucumber;coconut;green chilli
+coconut-chutney,Coconut chutney,தேங்காய் சட்னி,नारियल चटनी,thengai chutney,south,vegan,side,2 tbsp (30 g),30,60,0.7,0.3,1.2,10,0,0,2,1,high-fat,coconut;roasted gram
+tomato-chutney,Tomato chutney,தக்காளி சட்னி,टमाटर चटनी,thakkali chutney,south,vegan,side,2 tbsp (30 g),30,35,0.6,0.3,0.8,8,6,1,1,2,spicy,tomato;onion;red chilli
+peanut-chutney,Peanut chutney,வேர்க்கடலை சட்னி,मूंगफली चटनी,,south,vegan,side,2 tbsp (30 g),30,90,3.5,0.5,1.2,12,1,0,2,1,high-fat,peanut;red chilli
+mint-chutney,Mint chutney,புதினா சட்னி,पुदीना चटनी,pudina chutney;green chutney,pan-indian,vegan,side,2 tbsp (30 g),30,20,0.8,0.8,1,20,8,0,0,2,spicy,mint;coriander;green chilli;lemon
+tamarind-chutney,Tamarind chutney,புளி சட்னி,इमली की चटनी,saunth;meethi chutney,north,vegan,side,2 tbsp (30 g),30,70,0.3,0.6,0.7,10,1,1,0,1,added-sugar,tamarind;jaggery;dates
+idli-podi,Idli podi,இட்லி பொடி,इडली पोडी,gunpowder;milagai podi,south,vegan,condiment,1 tbsp (10 g) with oil,15,60,2,0.6,1.2,15,0,1,2,3,spicy,urad dal;chana dal;red chilli;sesame
+parotta,Parotta,பரோட்டா,परोटा,porotta;kerala paratha,south,vegetarian,wheat,1 piece (100 g),100,320,6,1.5,1.5,20,0,1,2,0,gluten;high-fat;refined,wheat
+kothu-parotta,Kothu parotta,கொத்து பரோட்டா,कोत्तु पराठा,,south,eggetarian,street-food,1 plate (250 g),250,520,15,2.5,3,60,8,1,2,2,gluten;high-fat;refined;spicy,wheat;onion;tomato
+fish-curry,Fish curry,மீன் குழம்பு,मछली करी,meen kuzhambu,south,non-vegetarian,fish,1 cup (200 g),200,250,22,1.5,0.5,60,3,1,1,2,spicy,tamarind;tomato;onion
+fish-fry,Fish fry,மீன் வறுவல்,मछली फ्राई,meen varuval,south,non-vegetarian,fish,2 pieces (120 g),120,250,24,1.5,0.5,40,1,0,2,2,fried;spicy,red chilli;ginger;garlic
+prawn-masala,Prawn masala,இறால் மசாலா,झींगा मसाला,eral thokku;shrimp curry,south,non-vegetarian,fish,1 cup (180 g),180,230,24,2.5,1.5,90,6,1,2,2,spicy,onion;tomato;garlic
+crab-masala,Crab masala,நண்டு மசாலா,केकड़ा मसाला,nandu masala,south,non-vegetarian,fish,1 cup (180 g),180,200,22,1.5,1,120,6,1,1,2,spicy,onion;tomato;pepper
+chettinad-chicken,Chettinad chicken,செட்டிநாடு கோழி,चेट्टिनाड चिकन,,south,non-vegetarian,meat,1 cup (200 g),200,330,26,2,2,50,4,1,2,3,spicy;high-fat,onion;tomato;pepper;fennel;coconut
+chicken-65,Chicken 65,சிக்கன் 65,चिकन 65,,south,non-vegetarian,meat,6 pieces (150 g),150,350,25,1.5,0.5,25,2,0,2,2,fried;spicy;high-fat,ginger;garlic;red chilli;curry leaves
+beef-fry,Beef fry (Kerala),பீஃப் ஃப்ரை,बीफ़ फ्राई,beef ularthiyathu,south,non-vegetarian,meat,1 cup (150 g),150,360,30,3.5,1,20,2,0,2,2,spicy;high-fat,coconut;onion;pepper;curry leaves
+murukku,Murukku,முறுக்கு,मुरुक्कू,chakli,south,vegan,snack,3 pieces (40 g),40,210,3.5,1,1.5,15,0,0,2,1,fried;high-fat,rice flour;urad dal;sesame
+mixture,Mixture (namkeen),மிக்சர்,नमकीन,namkeen;madras mixture,south,vegan,snack,1 small bowl (40 g),40,220,5,1.5,2,20,0,1,2,2,fried;high-fat;spicy,gram flour;peanut;curry leaves
+banana-chips,Banana chips,வாழைக்காய் சிப்ஸ்,केले के चिप्स,nendran chips,south,vegan,snack,1 small pack (30 g),30,160,0.7,0.4,2,5,2,0,2,0,fried;high-fat,raw banana
+filter-coffee,Filter coffee,ஃபில்டர் காபி,फ़िल्टर कॉफ़ी,kaapi;degree coffee,south,vegetarian,beverage,1 cup (150 ml),150,60,2,0,0,90,0,1,1,0,dairy;lactose;caffeine;added-sugar,coffee
+ragi-malt,Ragi malt,கேழ்வரகு கஞ்சி,रागी माल्ट,ragi kanji;ragi java,south,vegetarian,beverage,1 glass (250 ml),250,170,5,2,2,180,0,1,0,0,millet;dairy;lactose,finger millet
+nannari-sherbet,Nannari sherbet,நன்னாரி சர்பத்,नन्नारी शरबत,sarbath,south,vegan,juice,1 glass (250 ml),250,110,0,0.2,0,5,10,0,0,0,added-sugar,sarsaparilla root;lemon
+rose-milk,Rose milk,ரோஸ் மில்க்,रोज़ मिल्क,,south,vegetarian,beverage,1 glass (250 ml),250,210,8,0.1,0,280,2,1,1,0,dairy;lactose;added-sugar,rose
+jigarthanda,Jigarthanda,ஜிகர்தண்டா,जिगरठंडा,,south,vegetarian,dessert,1 glass (300 ml),300,380,9,0.3,0.5,300,2,1,2,0,dairy;lactose;added-sugar,almond gum;sarsaparilla root
+rice,Steamed rice,சாதம்,चावल,white rice;plain rice;boiled rice,pan-indian,vegan,rice,1 cup cooked (150 g),150,195,4,0.4,0.6,8,0,0,0,0,,rice
+brown-rice,Brown rice,பழுப்பு அரிசி சாதம்,ब्राउन राइस,,pan-indian,vegan,rice,1 cup cooked (150 g),150,170,4,0.6,2.7,15,0,0,0,0,whole-grain,brown rice
+jeera-rice,Jeera rice,சீரக சாதம்,जीरा राइस,cumin rice,north,vegetarian,rice-dish,1 cup (180 g),180,270,4.5,1,1,20,1,0,1,0,,rice;cumin
+veg-pulao,Vegetable pulao,வெஜ் புலாவ்,वेज पुलाव,pulav,north,vegetarian,rice-dish,1 cup (200 g),200,280,6,1.3,3,30,8,1,1,1,vegetable,rice;carrot;peas;beans;onion
+khichdi,Moong dal khichdi,கிச்சடி,खिचड़ी,khichri,north,vegetarian,rice-dish,1 cup (200 g),200,230,9,1.8,3.5,35,2,1,1,0,legume,rice;moong dal;cumin;turmeric
+chapati,Chapati,சப்பாத்தி,चपाती,roti;phulka,north,vegan,wheat,1 medium (40 g),40,120,3.5,1.1,2,10,0,1,0,0,gluten;whole-grain,wheat
+tandoori-roti,Tandoori roti,தந்தூரி ரொட்டி,तंदूरी रोटी,,north,vegan,wheat,1 roti (60 g),60,160,5,1.4,2.5,15,0,1,0,0,gluten;whole-grain,wheat
+butter-naan,Butter naan,பட்டர் நான்,बटर नान,naan,north,vegetarian,wheat,1 naan (90 g),90,290,8,1.8,1.5,60,0,1,2,0,gluten;refined;dairy;lactose;high-fat,wheat
+garlic-naan,Garlic naan,பூண்டு நான்,गार्लिक नान,,north,vegetarian,wheat,1 naan (90 g),90,300,8,1.8,1.6,60,1,2,2,0,gluten;refined;dairy;lactose;high-fat,wheat;garlic
+kulcha,Amritsari kulcha,குல்சா,अमृतसरी कुलचा,stuffed kulcha,north,vegetarian,wheat,1 kulcha (120 g),120,330,8,2,2.5,50,6,1,2,1,gluten;refined;high-fat,wheat;potato;onion
+missi-roti,Missi roti,மிஸ்ஸி ரொட்டி,मिस्सी रोटी,,north,vegan,wheat,1 roti (60 g),60,170,6,2,3.5,20,1,1,1,1,gluten;legume;high-fibre,wheat;gram flour;onion
+makki-roti,Makki di roti,மக்காச்சோள ரொட்டி,मक्की की रोटी,corn roti,north,vegan,wheat,1 roti (60 g),60,180,4,1.2,3.5,10,0,0,1,0,whole-grain,maize
+aloo-paratha,Aloo paratha,ஆலு பராத்தா,आलू पराठा,potato paratha,north,vegetarian,wheat,1 paratha (120 g),120,260,5,1.5,3,30,5,1,2,1,gluten;high-fat,wheat;potato;coriander
+paneer-paratha,Paneer paratha,பனீர் பராத்தா,पनीर पराठा,,north,vegetarian,wheat,1 paratha (130 g),130,320,12,1.6,3,180,2,1,2,1,gluten;high-fat;dairy,wheat;coriander
+gobi-paratha,Gobi paratha,கோபி பராத்தா,गोभी पराठा,cauliflower paratha,north,vegetarian,wheat,1 paratha (120 g),120,250,6,1.6,3.5,40,20,2,2,1,gluten;high-fat,wheat;cauliflower;coriander
+methi-thepla,Methi thepla,மேத்தி தேப்லா,मेथी थेपला,thepla,west,vegan,wheat,2 pieces (80 g),80,220,6,2.5,4,50,3,1,1,1,gluten;whole-grain,wheat;fenugreek leaves
+puri,Puri,பூரி,पूरी,poori,north,vegetarian,wheat,2 pieces (60 g),60,200,4,1,1.5,15,0,1,2,0,gluten;fried,wheat
+chole-bhature,Chole bhature,சோலே படூரே,छोले भटूरे,,north,vegetarian,street-food,1 plate (300 g),300,650,18,5,12,120,6,2,2,2,gluten;fried;legume;high-fat;spicy,wheat;chickpea;onion;tomato
+bajra-roti,Bajra roti,கம்பு ரொட்டி,बाजरे की रोटी,pearl millet roti,north,vegan,millet,1 roti (50 g),50,150,4.5,2.5,3,20,0,0,0,0,millet;high-fibre,pearl millet
+jowar-roti,Jowar roti,சோள ரொட்டி,ज्वार की रोटी,bhakri;sorghum roti,north,vegan,millet,1 roti (50 g),50,140,4,2,3.5,15,0,0,0,0,millet;high-fibre,sorghum
+poha,Poha,அவல் உப்புமா,पोहा,aval;flattened rice,north,vegan,rice,1 cup (150 g),150,180,4,2.5,2,20,3,0,1,1,,flattened rice;peanut;curry leaves
+dhokla,Dhokla,டோக்ளா,ढोकला,khaman,west,vegetarian,fermented-batter,3 pieces (100 g),100,160,6,1.5,2,40,0,1,1,0,fermented;legume,bengal gram
+khandvi,Khandvi,காண்ட்வி,खांडवी,,west,vegetarian,snack,6 rolls (100 g),100,180,7,1.5,2,60,1,1,1,1,legume;dairy,gram flour;sesame;coconut
+toor-dal,Toor dal,துவரம் பருப்பு,अरहर दाल,arhar dal;paruppu,pan-indian,vegan,lentil-curry,1 cup (180 g),180,190,11,3,5,50,2,2,1,1,legume;high-fibre,toor dal;tomato;onion
+moong-dal,Moong dal,பாசிப் பருப்பு,मूंग दाल,yellow dal,pan-indian,vegan,lentil-curry,1 cup (180 g),180,170,11,3,5,40,2,1,1,1,legume;high-fibre,moong dal;tomato
+dal-tadka,Dal tadka,தால் தட்கா,दाल तड़का,dal fry,north,vegetarian,lentil-curry,1 cup (180 g),180,210,11,3,5,45,4,2,2,1,legume;high-fibre,toor dal;onion;garlic;tomato
+dal-makhani,Dal makhani,தால் மக்கனி,दाल मखनी,,north,vegetarian,lentil-curry,1 cup (200 g),200,330,12,3.5,7,90,3,2,2,1,legume;dairy;lactose;high-fat,black gram;kidney bean;tomato
+masoor-dal,Masoor dal,மசூர் பருப்பு,मसूर दाल,red lentil,pan-indian,vegan,lentil-curry,1 cup (180 g),180,180,12,3.5,6,30,3,1,1,1,legume;high-fibre,red lentil;tomato;onion
+kadhi-pakora,Kadhi pakora,கடி பக்கோடா,कढ़ी पकोड़ा,kadhi,north,vegetarian,dairy-curry,1 cup (200 g),200,260,8,1.5,2,150,2,1,2,1,dairy;lactose;fried;fermented,gram flour;onion
+rajma,Rajma,ராஜ்மா,राजमा,kidney beans curry,north,vegan,legume,1 cup (200 g),200,230,13,4,9,80,3,2,1,1,legume;high-fibre,kidney bean;tomato;onion
+chana-masala,Chana masala,சனா மசாலா,चना मसाला,chole;chickpea curry,north,vegan,legume,1 cup (200 g),200,280,12,4.5,10,90,4,2,2,2,legume;high-fibre;spicy,chickpea;tomato;onion
+sundal,Chickpea sundal,கொண்டைக்கடலை சுண்டல்,चना सुंडल,,south,vegan,legume,1 cup (100 g),100,160,9,3,7,60,2,2,1,1,legume;high-fibre,chickpea;coconut
+sprouts,Moong sprouts salad,முளைகட்டிய பயறு,अंकुरित मूंग,sprouted moong,pan-indian,vegan,legume,1 cup (100 g),100,100,7,1.5,3,30,12,1,0,0,legume;raw,moong bean;onion;tomato;lemon
+soya-chunks-curry,Soya chunks curry,சோயா கறி,सोया चंक्स करी,meal maker curry,pan-indian,vegan,legume,1 cup (180 g),180,220,18,4,5,120,5,1,1,2,legume;spicy,soybean;onion;tomato
+mixed-veg-curry,Mixed vegetable curry,கலவை காய்கறி கறி,मिक्स वेज,mix veg,pan-indian,vegan,vegetable,1 cup (150 g),150,120,3,1.5,4,40,15,1,1,1,vegetable,carrot;beans;peas;potato
+aloo-gobi,Aloo gobi,ஆலு கோபி,आलू गोभी,,north,vegan,vegetable,1 cup (150 g),150,160,3,1.5,4,40,30,2,1,1,vegetable,potato;cauliflower;onion
+aloo-matar,Aloo matar,ஆலு மட்டர்,आलू मटर,potato peas curry,north,vegan,vegetable,1 cup (150 g),150,170,5,1.6,4.5,30,15,1,1,1,vegetable,potato;peas;tomato;onion
+bhindi-fry,Bhindi fry,வெண்டைக்காய் பொரியல்,भिंडी फ्राई,okra fry;vendakkai,north,vegan,vegetable,1 cup (100 g),100,110,2,1,4,80,20,0,1,1,vegetable,okra
+baingan-bharta,Baingan bharta,கத்தரிக்காய் பர்தா,बैंगन भर्ता,brinjal mash,north,vegan,vegetable,1 cup (150 g),150,130,3,0.8,5,30,6,1,1,1,vegetable,brinjal;onion;tomato;garlic
+lauki-curry,Bottle gourd curry,சுரைக்காய் கூட்டு,लौकी की सब्ज़ी,sorakkai,pan-indian,vegan,vegetable,1 cup (150 g),150,70,2,0.7,2.5,30,5,0,0,0,vegetable,bottle gourd;moong dal
+sarson-saag,Sarson ka saag,கடுகு கீரை,सरसों का साग,,north,vegetarian,vegetable,1 cup (180 g),180,160,5,3,5,190,40,1,2,1,vegetable;high-fibre,mustard greens;spinach;garlic
+mushroom-masala,Mushroom masala,காளான் மசாலா,मशरूम मसाला,,pan-indian,vegan,vegetable,1 cup (150 g),150,140,4,1,3,20,4,2,2,2,vegetable;spicy,mushroom;onion;tomato
+palak-paneer,Palak paneer,பாலக் பனீர்,पालक पनीर,saag paneer,north,vegetarian,vegetable,1 cup (200 g),200,280,12,3,4,280,20,1,2,1,dairy;vegetable,spinach;onion
+paneer-butter-masala,Paneer butter masala,பனீர் பட்டர் மசாலா,पनीर बटर मसाला,paneer makhani,north,vegetarian,dairy-curry,1 cup (200 g),200,400,14,1.5,2,250,5,1,2,2,dairy;lactose;high-fat;spicy,tomato;cashew;onion
+matar-paneer,Matar paneer,மட்டர் பனீர்,मटर पनीर,,north,vegetarian,dairy-curry,1 cup (200 g),200,300,13,2,4,220,10,1,2,1,dairy;vegetable,peas;tomato;onion
+kadai-paneer,Kadai paneer,கடாய் பனீர்,कड़ाही पनीर,,north,vegetarian,dairy-curry,1 cup (200 g),200,320,14,1.8,3,240,40,2,2,2,dairy;spicy;high-fat,capsicum;onion;tomato
+shahi-paneer,Shahi paneer,ஷாஹி பனீர்,शाही पनीर,,north,vegetarian,dairy-curry,1 cup (200 g),200,420,14,1.5,1.5,260,3,1,2,1,dairy;lactose;high-fat,cashew;onion;tomato
+paneer-bhurji,Paneer bhurji,பனீர் புர்ஜி,पनीर भुर्जी,,north,vegetarian,dairy-curry,1 cup (150 g),150,300,17,1,1.5,300,10,1,2,1,dairy,onion;tomato;capsicum
+malai-kofta,Malai kofta,மலாய் கோஃப்தா,मलाई कोफ्ता,,north,vegetarian,dairy-curry,2 koftas with gravy (220 g),220,450,11,1.5,3,200,6,1,2,1,dairy;lactose;fried;high-fat,potato;cashew;tomato
+raita,Cucumber raita,ரைத்தா,खीरा रायता,,north,vegetarian,side,1/2 cup (100 g),100,60,3,0.2,0.5,110,3,1,1,0,dairy;lactose;fermented;probiotic,cucumber;cumin
+butter-chicken,Butter chicken,பட்டர் சிக்கன்,बटर चिकन,murgh makhani,north,non-vegetarian,meat,1 cup (200 g),200,440,28,1.5,1.5,80,5,1,2,1,dairy;lactose;high-fat,tomato;cashew;onion
+chicken-tikka,Chicken tikka,சிக்கன் டிக்கா,चिकन टिक्का,,north,non-vegetarian,meat,6 pieces (150 g),150,250,32,1.5,0.5,50,4,1,1,2,dairy;spicy,ginger;garlic;red chilli
+tandoori-chicken,Tandoori chicken,தந்தூரி சிக்கன்,तंदूरी चिकन,,north,non-vegetarian,meat,2 pieces (200 g),200,330,40,1.8,0.5,40,3,1,1,2,spicy,ginger;garlic;lemon
+chicken-curry,Chicken curry,கோழி கறி,चिकन करी,kozhi kuzhambu,pan-indian,non-vegetarian,meat,1 cup (200 g),200,300,25,1.5,1.5,40,3,1,2,2,spicy,onion;tomato;ginger
+mutton-curry,Mutton curry,ஆட்டுக்கறி குழம்பு,मटन करी,goat curry;kari kuzhambu,pan-indian,non-vegetarian,meat,1 cup (200 g),200,350,24,3,1,40,2,1,2,2,spicy;high-fat,onion;tomato;ginger
+rogan-josh,Rogan josh,ரோகன் ஜோஷ்,रोगन जोश,,north,non-vegetarian,meat,1 cup (200 g),200,380,26,3,1,50,3,1,2,2,spicy;high-fat;dairy,onion;kashmiri chilli;fennel
+keema,Mutton keema,கீமா,कीमा,keema matar,north,non-vegetarian,meat,1 cup (180 g),180,360,26,3.5,3,40,8,1,2,2,spicy;high-fat,peas;onion;tomato
+seekh-kebab,Seekh kebab,சீக் கபாப்,सीख कबाब,,north,non-vegetarian,meat,2 pieces (120 g),120,280,22,2.5,1,30,3,1,2,2,spicy;high-fat,onion;coriander;mint
+egg-curry,Egg curry,முட்டை கறி,अंडा करी,anda curry;mutta kuzhambu,pan-indian,eggetarian,egg,2 eggs with gravy (200 g),200,260,14,2.5,2,70,6,1,2,2,spicy,onion;tomato
+boiled-egg,Boiled egg,அவித்த முட்டை,उबला अंडा,egg,pan-indian,eggetarian,egg,1 egg (50 g),50,78,6,0.9,0,28,0,0,1,0,,
+omelette,Masala omelette,ஆம்லெட்,ऑमलेट,omlet,pan-indian,eggetarian,egg,2 eggs (120 g),120,200,13,2,0.6,60,6,1,1,1,,onion;tomato;green chilli
+egg-bhurji,Egg bhurji,முட்டை பொரியல்,अंडा भुर्जी,egg podimas;scrambled eggs,pan-indian,eggetarian,egg,2 eggs (130 g),130,220,13,2,0.8,60,8,1,2,1,,onion;tomato;green chilli
+half-fry,Fried egg (half boil),ஹாஃப் பாயில்,हाफ फ्राई,bullseye,pan-indian,eggetarian,egg,1 egg (55 g),55,100,6,0.9,0,28,0,0,1,0,,
+veg-biryani,Vegetable biryani,வெஜ் பிரியாணி,वेज बिरयानी,,pan-indian,vegetarian,rice-dish,1 plate (300 g),300,400,8,2,4,50,8,1,2,2,spicy;high-fat,rice;carrot;peas;onion;mint
+chicken-biryani,Chicken biryani,சிக்கன் பிரியாணி,चिकन बिरयानी,,pan-indian,non-vegetarian,rice-dish,1 plate (300 g),300,490,22,2.5,2.5,60,4,1,2,2,spicy;high-fat,rice;onion;mint
+mutton-biryani,Mutton biryani,மட்டன் பிரியாணி,मटन बिरयानी,,pan-indian,non-vegetarian,rice-dish,1 plate (300 g),300,560,24,3.5,2.5,60,4,1,2,2,spicy;high-fat,rice;onion;mint
+egg-biryani,Egg biryani,முட்டை பிரியாணி,अंडा बिरयानी,,pan-indian,eggetarian,rice-dish,1 plate (300 g),300,450,15,2.5,2.5,60,4,1,2,2,spicy;high-fat,rice;onion;mint
+vada-pav,Vada pav,வடா பாவ்,वड़ा पाव,wada pav,west,vegan,street-food,1 piece (150 g),150,290,7,2,3,50,8,1,2,2,fried;gluten;refined;high-fat,potato;wheat;gram flour;garlic
+pav-bhaji,Pav bhaji,பாவ் பாஜி,पाव भाजी,,west,vegetarian,street-food,1 plate (300 g),300,480,11,3.5,7,90,30,2,2,2,gluten;refined;high-fat;dairy;vegetable;spicy,potato;tomato;peas;capsicum;onion;wheat
+misal-pav,Misal pav,மிசல் பாவ்,मिसल पाव,,west,vegan,street-food,1 plate (300 g),300,450,16,5,10,80,10,2,2,3,legume;gluten;spicy;high-fat,moth bean;onion;tomato;wheat
+sabudana-khichdi,Sabudana khichdi,ஜவ்வரிசி கிச்சடி,साबूदाना खिचड़ी,sago khichdi,west,vegan,snack,1 cup (180 g),180,350,4,1.2,1.5,25,5,0,2,1,high-fat,sago;peanut;potato
+thalipeeth,Thalipeeth,தாலிபீத்,थालीपीठ,,west,vegan,millet,2 pieces (120 g),120,260,8,3,6,50,5,1,1,1,millet;legume;high-fibre,sorghum;gram flour;onion
+undhiyu,Undhiyu,உந்தியு,उंधियू,,west,vegan,vegetable,1 cup (180 g),180,250,6,2.5,7,90,20,2,2,1,vegetable;high-fat;legume,surti papdi;yam;brinjal;fenugreek leaves
+dal-dhokli,Dal dhokli,தால் டோக்லி,दाल ढोकली,,west,vegan,lentil-curry,1 bowl (250 g),250,300,11,3,6,50,5,2,1,1,legume;gluten,toor dal;wheat;peanut
+puran-poli,Puran poli,போளி,पूरन पोली,obbattu;holige,west,vegetarian,sweet,1 piece (80 g),80,260,6,1.5,3,20,0,2,1,0,added-sugar;gluten;legume,wheat;chana dal;jaggery
+modak,Modak,மோதகம்,मोदक,kozhukattai sweet,west,vegetarian,sweet,2 pieces (80 g),80,220,2,0.8,2,15,1,0,1,0,added-sugar,rice flour;coconut;jaggery
+shrikhand,Shrikhand,ஸ்ரீகண்ட்,श्रीखंड,,west,vegetarian,sweet,1/2 cup (100 g),100,250,7,0.2,0,150,1,1,1,0,dairy;lactose;added-sugar;fermented,saffron;cardamom
+goan-fish-curry,Goan fish curry,கோவா மீன் கறி,गोवा फिश करी,,west,non-vegetarian,fish,1 cup (200 g),200,280,22,1.5,1.5,60,4,0,2,2,spicy;high-fat,coconut;kokum;red chilli
+pork-vindaloo,Pork vindaloo,போர்க் விண்டாலூ,पोर्क विंडालू,,west,non-vegetarian,meat,1 cup (200 g),200,420,26,2,1.5,40,4,1,2,3,spicy;high-fat,garlic;vinegar;red chilli
+kokum-sherbet,Kokum sherbet,கோகம் சர்பத்,कोकम शरबत,sol kadhi,west,vegan,juice,1 glass (250 ml),250,90,0.3,0.5,0.5,10,5,0,0,0,added-sugar,kokum
+luchi,Luchi,லுச்சி,लूची,,east,vegetarian,wheat,3 pieces (75 g),75,270,5,0.9,1,15,0,1,2,0,gluten;refined;fried,wheat
+aloo-posto,Aloo posto,ஆலு போஸ்டோ,आलू पोस्तो,,east,vegan,vegetable,1 cup (150 g),150,220,4,1.5,3,90,10,0,2,1,high-fat,potato;poppy seed;mustard oil
+shukto,Shukto,ஷுக்தோ,शुक्तो,,east,vegetarian,vegetable,1 cup (150 g),150,130,3,1.2,4.5,60,15,1,1,0,vegetable,bitter gourd;raw banana;brinjal;drumstick
+macher-jhol,Macher jhol,மீன் ஜோல்,माछेर झोल,bengali fish curry,east,non-vegetarian,fish,1 cup (200 g),200,230,22,1.5,1.5,60,8,1,1,1,,potato;tomato;mustard oil;turmeric
+chingri-malai-curry,Chingri malai curry,இறால் மலாய் கறி,चिंगरी मलाई करी,prawn coconut curry,east,non-vegetarian,fish,1 cup (180 g),180,320,22,2,1,100,4,0,2,1,high-fat,coconut;onion
+litti-chokha,Litti chokha,லிட்டி சோக்கா,लिट्टी चोखा,,east,vegan,wheat,2 litti with chokha (250 g),250,450,15,4,10,60,15,2,2,2,gluten;legume;high-fibre,wheat;sattu;brinjal;tomato;potato
+pakhala-bhata,Pakhala bhata,பகாளா,पखाल भात,fermented rice water,east,vegan,fermented-rice,1 bowl (250 g),250,180,3.5,1,1,25,2,0,0,0,fermented;probiotic,rice;cumin
+dalma,Dalma,தால்மா,दालमा,,east,vegan,lentil-curry,1 cup (200 g),200,200,10,2.5,6,50,10,2,1,1,legume;vegetable,toor dal;pumpkin;raw papaya;brinjal
+veg-momos,Veg momos,வெஜ் மோமோஸ்,वेज मोमोज,dumplings,northeast,vegan,street-food,6 pieces (150 g),150,240,6,1.5,2.5,30,8,2,0,1,gluten;refined,wheat;cabbage;carrot;onion
+chicken-momos,Chicken momos,சிக்கன் மோமோஸ்,चिकन मोमोज,,northeast,non-vegetarian,street-food,6 pieces (150 g),150,290,15,1.5,1.5,30,4,2,1,1,gluten;refined,wheat;onion;cabbage
+thukpa,Thukpa,துக்பா,थुकपा,noodle soup,northeast,non-vegetarian,soup,1 bowl (350 g),350,330,16,2,3,50,15,2,1,1,gluten,noodles;cabbage;carrot;onion
+masor-tenga,Masor tenga,மாசோர் தெங்கா,मसोर टेंगा,assamese sour fish curry,northeast,non-vegetarian,fish,1 cup (200 g),200,180,22,1.5,1.5,60,20,0,1,1,,tomato;lemon;mustard seed
+pani-puri,Pani puri,பானி பூரி,पानी पूरी,golgappa;puchka,north,vegan,street-food,6 pieces (120 g),120,200,4,1.5,3,25,6,2,2,2,fried;gluten;spicy;legume,semolina;potato;chickpea;mint;tamarind
+bhel-puri,Bhel puri,பேல் பூரி,भेल पूरी,,west,vegan,street-food,1 plate (150 g),150,280,6,2.5,3,30,10,1,2,2,spicy;added-sugar,puffed rice;onion;tomato;sev;tamarind
+sev-puri,Sev puri,சேவ் பூரி,सेव पूरी,,west,vegan,street-food,6 pieces (130 g),130,320,6,2,3,30,8,2,2,2,fried;gluten;spicy,wheat;potato;onion;sev;tamarind
+dahi-puri,Dahi puri,தஹி பூரி,दही पूरी,,west,vegetarian,street-food,6 pieces (150 g),150,300,7,1.5,2.5,90,5,2,2,2,fried;dairy;lactose;added-sugar,semolina;potato;tamarind
+papdi-chaat,Papdi chaat,பாப்டி சாட்,पापड़ी चाट,,north,vegetarian,street-food,1 plate (180 g),180,350,8,2,4,100,6,2,2,2,fried;gluten;dairy;lactose;legume,wheat;chickpea;potato;tamarind
+aloo-tikki,Aloo tikki chaat,ஆலு டிக்கி,आलू टिक्की,,north,vegetarian,street-food,2 tikkis with chaat (200 g),200,360,7,2,4,80,15,2,2,2,fried;dairy;high-fat,potato;peas;chickpea;tamarind
+dahi-vada,Dahi vada,தயிர் வடை,दही वड़ा,thayir vadai;dahi bhalla,north,vegetarian,snack,2 pieces (180 g),180,280,10,1.8,3,180,2,2,1,1,fried;dairy;lactose;legume,urad dal;cumin
+samosa,Samosa,சமோசா,समोसा,,north,vegetarian,snack,1 piece (80 g),80,260,4,1,2,25,3,1,2,1,fried;gluten;high-fat,wheat;potato;peas
+kachori,Kachori,கச்சோரி,कचौरी,,north,vegetarian,snack,1 piece (70 g),70,280,5,1.2,2.5,20,1,2,2,2,fried;gluten;legume;high-fat,wheat;moong dal
+onion-pakora,Onion pakora,வெங்காய பஜ்ஜி,प्याज़ पकौड़ा,onion bajji;bhajia;pakoda,pan-indian,vegan,snack,4 pieces (80 g),80,230,5,1.5,2.5,30,4,2,2,1,fried;high-fat;legume,gram flour;onion
+mirchi-bajji,Mirchi bajji,மிளகாய் பஜ்ஜி,मिर्ची भजिया,chilli bajji,south,vegan,snack,2 pieces (100 g),100,240,5,1.5,3,30,50,1,2,2,fried;high-fat;spicy,gram flour;green chilli
+bonda,Aloo bonda,போண்டா,आलू बोंडा,batata vada,south,vegan,snack,2 pieces (100 g),100,250,5,1.3,2.5,25,8,1,2,1,fried;high-fat,potato;gram flour;curry leaves
+veg-cutlet,Vegetable cutlet,வெஜ் கட்லெட்,वेज कटलेट,,pan-indian,vegetarian,snack,2 pieces (100 g),100,220,4,1.2,3,30,8,1,2,1,fried;gluten,potato;carrot;beans;bread crumbs
+paneer-tikka,Paneer tikka,பனீர் டிக்கா,पनीर टिक्का,,north,vegetarian,snack,6 pieces (150 g),150,320,18,1,1.5,380,30,1,2,2,dairy;spicy,capsicum;onion
+dabeli,Dabeli,டபேலி,दाबेली,,west,vegetarian,street-food,1 piece (130 g),130,300,6,2,3,40,6,1,2,2,gluten;refined;added-sugar,potato;peanut;pomegranate;wheat
+corn-chaat,Masala sweet corn,மசாலா சோளம்,मसाला कॉर्न,corn cup;sweet corn,pan-indian,vegetarian,snack,1 cup (150 g),150,170,5,0.8,3.5,10,10,1,1,1,whole-grain,sweet corn;lemon
+roasted-chana,Roasted chana,பொட்டுக்கடலை,भुना चना,pottukadalai;roasted gram,pan-indian,vegan,snack,handful (30 g),30,110,6,1.5,5,20,0,1,0,0,legume;high-fibre,bengal gram
+makhana,Roasted makhana,தாமரை விதை,भुना मखाना,fox nuts;lotus seeds,pan-indian,vegetarian,snack,1 cup (30 g),30,110,3,0.4,4,18,0,0,1,0,,lotus seed
+popcorn,Popcorn,பாப்கார்ன்,पॉपकॉर्न,,international,vegan,snack,1 bowl (30 g),30,120,3.5,0.9,4,3,0,0,1,0,whole-grain,maize
+potato-chips,Potato chips,உருளைக்கிழங்கு சிப்ஸ்,आलू चिप्स,crisps;wafers,international,vegan,snack,1 small pack (30 g),30,160,2,0.5,1.2,5,6,0,2,0,fried;processed;high-fat,potato
+khakhra,Khakhra,காக்ரா,खाखरा,,west,vegan,snack,2 pieces (30 g),30,120,4,1.2,3,15,0,1,1,0,gluten;whole-grain,wheat
+mathri,Mathri,மத்ரி,मठरी,,north,vegan,snack,3 pieces (40 g),40,200,3,0.8,1,10,0,1,2,0,gluten;fried;refined,wheat;carom seed
+papad,Papad (roasted),அப்பளம்,पापड़,appalam;papadum,pan-indian,vegan,side,1 piece (12 g),12,40,2.5,0.8,1.2,10,0,1,0,1,legume,urad dal
+appalam-fried,Appalam (fried),பொரித்த அப்பளம்,तला पापड़,,south,vegan,side,2 pieces (24 g),24,130,5,1.6,2.4,20,0,1,2,1,fried;legume,urad dal
+glucose-biscuits,Glucose biscuits,பிஸ்கட்,बिस्कुट,biscuits,pan-indian,vegetarian,bakery,4 biscuits (30 g),30,135,2,1,0.5,20,0,1,1,0,gluten;refined;added-sugar;processed,wheat
+cream-biscuits,Cream biscuits,க்ரீம் பிஸ்கட்,क्रीम बिस्कुट,,pan-indian,vegetarian,bakery,3 biscuits (35 g),35,170,1.8,0.8,0.5,10,0,1,2,0,gluten;refined;added-sugar;processed;high-fat,wheat
+digestive-biscuits,Digestive biscuits,டைஜெஸ்டிவ் பிஸ்கட்,डाइजेस्टिव बिस्कुट,whole wheat biscuits,international,vegetarian,bakery,2 biscuits (30 g),30,140,2,0.9,1.5,10,0,1,2,0,gluten;added-sugar;processed,wheat;oats
+rusk,Rusk,ரஸ்க்,रस्क,toast biscuit,pan-indian,vegetarian,bakery,2 pieces (30 g),30,125,3,0.8,0.8,15,0,1,1,0,gluten;refined;added-sugar,wheat
+veg-puff,Vegetable puff,வெஜ் பஃப்ஸ்,वेज पफ,,pan-indian,vegetarian,bakery,1 puff (80 g),80,280,5,1,1.5,15,4,1,2,1,gluten;refined;high-fat,wheat;potato;peas
+egg-puff,Egg puff,முட்டை பஃப்ஸ்,अंडा पफ,,pan-indian,eggetarian,bakery,1 puff (90 g),90,300,8,1.3,1,25,2,1,2,1,gluten;refined;high-fat,wheat;onion
+cake-slice,Sponge cake,கேக்,केक,cake,international,eggetarian,bakery,1 slice (60 g),60,230,3.5,0.8,0.4,40,0,1,2,0,gluten;refined;added-sugar;dairy,wheat
+chocolate-cake,Chocolate cake,சாக்லேட் கேக்,चॉकलेट केक,,international,eggetarian,bakery,1 slice (80 g),80,320,4,1.8,1.5,50,0,2,2,0,gluten;refined;added-sugar;dairy;lactose;high-fat,wheat;cocoa
+muffin,Muffin,மஃபின்,मफ़िन,cupcake,international,eggetarian,bakery,1 muffin (70 g),70,260,4,1,1,40,0,1,2,0,gluten;refined;added-sugar;dairy,wheat
+donut,Doughnut,டோனட்,डोनट,donut,international,eggetarian,bakery,1 piece (60 g),60,250,3.5,1,0.8,25,0,1,2,0,gluten;refined;added-sugar;fried,wheat
+white-bread,White bread,வெள்ளை ரொட்டி,सफ़ेद ब्रेड,bread slice,international,vegan,bakery,2 slices (50 g),50,135,4,1.5,1.2,70,0,1,0,0,gluten;refined,wheat
+brown-bread,Whole wheat bread,கோதுமை ரொட்டி,ब्राउन ब्रेड,brown bread;atta bread,international,vegan,bakery,2 slices (60 g),60,150,6,1.6,3.5,60,0,1,0,0,gluten;whole-grain,wheat
+pav,Pav (bread roll),பாவ்,पाव,bun;ladi pav,west,vegan,bakery,2 pav (70 g),70,190,6,1.5,1.5,40,0,1,1,0,gluten;refined,wheat
+bun-butter-jam,Bun butter jam,பன் பட்டர் ஜாம்,बन मक्खन जैम,,south,vegetarian,bakery,1 bun (90 g),90,320,6,1.5,1.5,40,1,1,2,0,gluten;refined;added-sugar;dairy,wheat
+gulab-jamun,Gulab jamun,குலாப் ஜாமூன்,गुलाब जामुन,,pan-indian,vegetarian,sweet,2 pieces (80 g),80,300,4,0.6,0.5,60,0,1,2,0,added-sugar;dairy;fried,cardamom
+rasgulla,Rasgulla,ரசகுல்லா,रसगुल्ला,rosogolla,east,vegetarian,sweet,2 pieces (100 g),100,190,4,0.3,0,80,0,1,1,0,added-sugar;dairy,cardamom
+rasmalai,Rasmalai,ரசமலாய்,रसमलाई,,east,vegetarian,sweet,2 pieces (120 g),120,260,7,0.4,0,180,1,1,2,0,added-sugar;dairy;lactose,saffron;pistachio
+sandesh,Sandesh,சந்தேஷ்,संदेश,,east,vegetarian,sweet,2 pieces (60 g),60,180,6,0.3,0,120,0,1,1,0,added-sugar;dairy,cardamom
+mishti-doi,Mishti doi,மிஷ்டி தோய்,मिष्टी दोई,sweet curd,east,vegetarian,sweet,1 cup (100 g),100,160,4,0.2,0,140,1,1,1,0,added-sugar;dairy;lactose;fermented;probiotic,
+jalebi,Jalebi,ஜிலேபி,जलेबी,jilebi,north,vegetarian,sweet,3 pieces (75 g),75,300,2,0.6,0.5,10,0,1,2,0,added-sugar;fried;gluten;refined,wheat
+besan-laddu,Besan laddu,கடலை மாவு லட்டு,बेसन लड्डू,,north,vegetarian,sweet,1 laddu (40 g),40,190,4,1,1.5,15,0,1,2,0,added-sugar;high-fat;legume,gram flour;cardamom
+boondi-laddu,Boondi laddu,பூந்தி லட்டு,बूंदी लड्डू,motichoor laddu,pan-indian,vegetarian,sweet,1 laddu (40 g),40,180,3,0.8,1,15,0,1,2,0,added-sugar;fried;legume,gram flour
+kaju-katli,Kaju katli,முந்திரி கத்லி,काजू कतली,kaju barfi,north,vegetarian,sweet,2 pieces (30 g),30,150,3,0.9,0.5,10,0,1,2,0,added-sugar;high-fat,cashew
+mysore-pak,Mysore pak,மைசூர் பாக்,मैसूर पाक,,south,vegetarian,sweet,1 piece (40 g),40,220,3,0.8,1,15,0,1,2,0,added-sugar;high-fat;legume,gram flour
+milk-barfi,Milk barfi,பால் கோவா,दूध की बर्फी,palkova;khoa,pan-indian,vegetarian,sweet,2 pieces (40 g),40,170,4,0.2,0,120,0,1,2,0,added-sugar;dairy;lactose,cardamom
+peda,Peda,பேடா,पेड़ा,,north,vegetarian,sweet,2 pieces (40 g),40,160,4,0.2,0,110,0,1,1,0,added-sugar;dairy;lactose,cardamom
+kesari,Rava kesari,கேசரி,सूजी हलवा,sooji halwa;sheera,south,vegetarian,sweet,1 cup (120 g),120,350,4,0.8,1,30,0,1,2,0,added-sugar;gluten;high-fat,semolina;cashew;saffron
+gajar-halwa,Gajar halwa,கேரட் அல்வா,गाजर का हलवा,carrot halwa,north,vegetarian,sweet,1 cup (150 g),150,380,7,1,3,200,6,2,2,0,added-sugar;dairy;lactose;high-fat,carrot;cashew
+rice-kheer,Rice kheer,அரிசி பாயசம்,चावल की खीर,payasam;kheer,pan-indian,vegetarian,sweet,1 cup (150 g),150,250,7,0.4,0.5,200,1,2,1,0,added-sugar;dairy;lactose,rice;cardamom
+semiya-payasam,Semiya payasam,சேமியா பாயசம்,सेवई खीर,vermicelli kheer,south,vegetarian,sweet,1 cup (150 g),150,260,7,0.6,0.8,200,1,2,1,0,added-sugar;dairy;lactose;gluten,vermicelli;cashew
+adhirasam,Adhirasam,அதிரசம்,अधिरसम,,south,vegan,sweet,1 piece (50 g),50,210,2,0.8,0.8,10,0,0,2,0,added-sugar;fried,rice flour;jaggery
+kulfi,Kulfi,குல்ஃபி,कुल्फ़ी,,north,vegetarian,dessert,1 stick (70 g),70,180,5,0.2,0,150,1,2,2,0,added-sugar;dairy;lactose,pistachio
+vanilla-ice-cream,Vanilla ice cream,ஐஸ்கிரீம்,आइसक्रीम,ice cream,international,vegetarian,dessert,1 scoop (70 g),70,140,2.5,0.1,0.5,90,0,2,2,0,added-sugar;dairy;lactose;processed,vanilla
+chocolate-ice-cream,Chocolate ice cream,சாக்லேட் ஐஸ்கிரீம்,चॉकलेट आइसक्रीम,,international,vegetarian,dessert,1 scoop (70 g),70,150,2.6,0.6,0.8,80,0,2,2,0,added-sugar;dairy;lactose;processed,cocoa
+falooda,Falooda,ஃபலூடா,फालूदा,,north,vegetarian,dessert,1 glass (300 ml),300,400,9,1,1.5,280,2,2,2,0,added-sugar;dairy;lactose,basil seeds;vermicelli;rose
+milk-chocolate,Milk chocolate,சாக்லேட்,चॉकलेट,chocolate bar,international,vegetarian,sweet,1 small bar (25 g),25,135,2,0.6,0.8,50,0,1,2,0,added-sugar;dairy;processed;high-fat,cocoa
+dark-chocolate,Dark chocolate (70%),டார்க் சாக்லேட்,डार्क चॉकलेट,,international,vegan,sweet,2 squares (20 g),20,120,1.6,2.3,2.2,15,0,1,2,0,high-fat,cocoa
+cheese-pizza,Cheese pizza,சீஸ் பீட்சா,चीज़ पिज़्ज़ा,margherita;pizza,international,vegetarian,fast-food,2 slices (200 g),200,540,23,3,3,400,4,2,2,1,gluten;refined;dairy;high-fat;processed,wheat;tomato;garlic
+veg-pizza,Veggie pizza,வெஜ் பீட்சா,वेज पिज़्ज़ा,,international,vegetarian,fast-food,2 slices (220 g),220,520,21,3,4,350,20,2,2,1,gluten;refined;dairy;high-fat;processed,wheat;tomato;onion;capsicum;sweet corn
+chicken-pizza,Chicken pizza,சிக்கன் பீட்சா,चिकन पिज़्ज़ा,,international,non-vegetarian,fast-food,2 slices (220 g),220,580,29,3,3,330,6,2,2,1,gluten;refined;dairy;high-fat;processed,wheat;tomato;onion
+veg-burger,Veg burger,வெஜ் பர்கர்,वेज बर्गर,aloo tikki burger,international,vegetarian,fast-food,1 burger (180 g),180,420,10,2.5,4,80,6,2,2,1,gluten;refined;fried;high-fat;processed,wheat;potato;peas;lettuce;onion
+chicken-burger,Chicken burger,சிக்கன் பர்கர்,चिकन बर्गर,,international,non-vegetarian,fast-food,1 burger (200 g),200,480,25,3,2.5,80,4,2,2,1,gluten;refined;fried;high-fat;processed,wheat;lettuce;onion
+french-fries,French fries,ஃப்ரெஞ்ச் ஃப்ரைஸ்,फ्रेंच फ्राइज़,fries;finger chips,international,vegan,fast-food,1 medium (115 g),115,360,4,1,3.5,15,8,0,2,0,fried;high-fat;processed,potato
+fried-chicken,Fried chicken,ஃப்ரைட் சிக்கன்,फ्राइड चिकन,,international,non-vegetarian,fast-food,2 pieces (160 g),160,450,32,1.5,1,30,0,1,2,1,fried;high-fat;gluten;processed,wheat
+chicken-nuggets,Chicken nuggets,சிக்கன் நக்கெட்ஸ்,चिकन नगेट्स,,international,non-vegetarian,fast-food,6 pieces (100 g),100,290,15,1,1,15,0,1,2,0,fried;processed;gluten;high-fat,wheat
+hot-dog,Hot dog,ஹாட் டாக்,हॉट डॉग,,international,non-vegetarian,fast-food,1 hot dog (100 g),100,290,10,2,1,50,0,1,2,0,processed;gluten;refined;high-fat,wheat;onion
+veg-sandwich,Vegetable sandwich,வெஜ் சாண்ட்விச்,वेज सैंडविच,bombay sandwich,west,vegetarian,fast-food,1 sandwich (150 g),150,250,7,1.8,3.5,80,15,1,1,1,gluten;refined;dairy;vegetable,wheat;cucumber;tomato;potato;mint
+grilled-cheese-sandwich,Grilled cheese sandwich,சீஸ் சாண்ட்விச்,ग्रिल्ड चीज़ सैंडविच,,international,vegetarian,fast-food,1 sandwich (130 g),130,380,15,2,2,350,2,1,2,0,gluten;refined;dairy;lactose;high-fat,wheat
+chicken-sandwich,Chicken sandwich,சிக்கன் சாண்ட்விச்,चिकन सैंडविच,,international,non-vegetarian,fast-food,1 sandwich (160 g),160,330,22,2,2.5,60,4,1,1,0,gluten;refined,wheat;lettuce;tomato
+bread-omelette,Bread omelette,பிரெட் ஆம்லெட்,ब्रेड ऑमलेट,,pan-indian,eggetarian,street-food,1 plate (150 g),150,330,15,2.5,1.5,90,4,1,2,1,gluten;refined,wheat;onion;green chilli
+chicken-shawarma,Chicken shawarma,சிக்கன் ஷவர்மா,चिकन शवरमा,,international,non-vegetarian,fast-food,1 roll (250 g),250,520,30,3,3,80,6,2,2,1,gluten;refined;high-fat,wheat;garlic;onion;cabbage
+falafel-wrap,Falafel wrap,ஃபலாஃபெல் ரேப்,फलाफल रैप,,international,vegan,fast-food,1 wrap (230 g),230,480,15,4,8,90,10,2,2,1,gluten;fried;legume;high-fat,wheat;chickpea;lettuce;tomato;sesame
+veg-kathi-roll,Paneer kathi roll,பனீர் ரோல்,पनीर काठी रोल,frankie;kati roll,east,vegetarian,street-food,1 roll (200 g),200,430,16,2,3,250,10,1,2,2,gluten;refined;dairy;high-fat,wheat;onion;capsicum
+chicken-kathi-roll,Chicken kathi roll,சிக்கன் ரோல்,चिकन काठी रोल,chicken frankie,east,non-vegetarian,street-food,1 roll (200 g),200,450,25,2.5,2.5,60,8,1,2,2,gluten;refined;high-fat,wheat;onion
+pasta-red-sauce,Pasta in red sauce,ரெட் சாஸ் பாஸ்தா,रेड सॉस पास्ता,arrabbiata,international,vegetarian,noodles-pasta,1 plate (250 g),250,400,12,2.5,4,80,15,2,1,1,gluten;refined,wheat;tomato;garlic;onion
+pasta-white-sauce,Pasta in white sauce,வைட் சாஸ் பாஸ்தா,व्हाइट सॉस पास्ता,alfredo,international,vegetarian,noodles-pasta,1 plate (250 g),250,520,15,2,3,250,5,2,2,0,gluten;refined;dairy;lactose;high-fat,wheat;garlic
+mac-and-cheese,Mac and cheese,மேக் அண்ட் சீஸ்,मैक एंड चीज़,,international,vegetarian,noodles-pasta,1 cup (200 g),200,430,17,1.8,2,320,0,2,2,0,gluten;refined;dairy;lactose;high-fat,wheat
+veg-hakka-noodles,Veg hakka noodles,வெஜ் நூடுல்ஸ்,वेज हक्का नूडल्स,chowmein;noodles,pan-indian,vegan,noodles-pasta,1 plate (250 g),250,420,9,2.5,4,40,20,2,2,2,gluten;refined;spicy,wheat;cabbage;carrot;capsicum;onion;garlic
+chicken-noodles,Chicken noodles,சிக்கன் நூடுல்ஸ்,चिकन नूडल्स,,pan-indian,non-vegetarian,noodles-pasta,1 plate (250 g),250,470,20,2.5,3,40,15,2,2,2,gluten;refined;spicy,wheat;cabbage;carrot;onion;garlic
+instant-noodles,Instant noodles,இன்ஸ்டன்ட் நூடுல்ஸ்,इंस्टेंट नूडल्स,2 minute noodles,international,vegan,noodles-pasta,1 pack (70 g dry),70,310,7,1.5,2,20,0,1,2,1,gluten;refined;processed;high-fat,wheat
+veg-fried-rice,Veg fried rice,வெஜ் ஃப்ரைட் ரைஸ்,वेज फ्राइड राइस,,pan-indian,vegan,rice-dish,1 plate (250 g),250,400,8,1.5,3,30,15,1,2,1,high-fat,rice;carrot;beans;cabbage;onion;garlic
+egg-fried-rice,Egg fried rice,முட்டை ஃப்ரைட் ரைஸ்,अंडा फ्राइड राइस,,pan-indian,eggetarian,rice-dish,1 plate (250 g),250,430,13,2,2.5,50,10,1,2,1,high-fat,rice;carrot;onion;garlic
+chicken-fried-rice,Chicken fried rice,சிக்கன் ஃப்ரைட் ரைஸ்,चिकन फ्राइड राइस,,pan-indian,non-vegetarian,rice-dish,1 plate (250 g),250,470,20,2,2.5,40,10,1,2,1,high-fat,rice;carrot;onion;garlic
+gobi-manchurian,Gobi manchurian,கோபி மஞ்சூரியன்,गोभी मंचूरियन,,pan-indian,vegan,street-food,1 plate (180 g),180,350,7,1.8,4,50,45,2,2,2,fried;gluten;refined;spicy;high-fat,cauliflower;garlic;capsicum;onion
+chilli-paneer,Chilli paneer,சில்லி பனீர்,चिली पनीर,,pan-indian,vegetarian,street-food,1 plate (180 g),180,380,16,1.3,2,300,40,2,2,3,dairy;fried;spicy;high-fat,capsicum;onion;garlic
+chilli-chicken,Chilli chicken,சில்லி சிக்கன்,चिली चिकन,,pan-indian,non-vegetarian,street-food,1 plate (180 g),180,380,26,1.6,1.5,30,40,2,2,3,fried;spicy;high-fat,capsicum;onion;garlic
+spring-roll,Veg spring roll,ஸ்பிரிங் ரோல்,स्प्रिंग रोल,,international,vegan,snack,2 rolls (100 g),100,250,4,1,2.5,20,6,2,2,1,fried;gluten;refined,wheat;cabbage;carrot;onion
+sushi-veg,Vegetable sushi roll,சுஷி,सुशी,maki,international,vegan,rice-dish,6 pieces (150 g),150,200,4,0.8,2,20,3,0,0,0,,rice;cucumber;carrot;seaweed
+grilled-chicken,Grilled chicken breast,க்ரில்ட் சிக்கன்,ग्रिल्ड चिकन,,international,non-vegetarian,meat,1 piece (150 g),150,250,46,1.4,0,20,0,0,1,1,,garlic;pepper
+grilled-fish,Grilled fish,க்ரில்ட் மீன்,ग्रिल्ड मछली,,international,non-vegetarian,fish,1 fillet (150 g),150,200,32,1,0,30,2,0,1,1,,lemon;pepper
+oats-porridge,Oats porridge,ஓட்ஸ் கஞ்சி,ओट्स दलिया,oatmeal,international,vegetarian,breakfast-cereal,1 bowl (250 g),250,200,8,2,4,180,1,1,1,0,whole-grain;high-fibre;dairy;lactose,oats
+masala-oats,Masala oats,மசாலா ஓட்ஸ்,मसाला ओट्स,,pan-indian,vegan,breakfast-cereal,1 bowl (220 g),220,180,6,2,4.5,30,8,1,1,1,whole-grain;high-fibre;vegetable,oats;carrot;peas;onion
+cornflakes,Cornflakes with milk,கார்ன்ஃப்ளேக்ஸ்,कॉर्नफ्लेक्स,cereal,international,vegetarian,breakfast-cereal,1 bowl (30 g + 200 ml milk),230,230,9,3,1,250,2,2,1,0,dairy;lactose;added-sugar;processed;refined,maize
+muesli,Muesli with milk,மியூஸ்லி,म्यूज़ली,granola,international,vegetarian,breakfast-cereal,1 bowl (50 g + 200 ml milk),250,330,12,3,5,280,2,2,1,0,dairy;lactose;whole-grain;nuts,oats;raisin;almond
+dalia,Vegetable dalia,கோதுமை ரவை கஞ்சி,दलिया,broken wheat upma,north,vegan,breakfast-cereal,1 bowl (200 g),200,180,6,1.8,5,25,6,1,1,1,gluten;whole-grain;high-fibre,broken wheat;carrot;peas
+peanut-butter-toast,Peanut butter toast,பீனட் பட்டர் டோஸ்ட்,पीनट बटर टोस्ट,,international,vegan,bakery,2 slices (90 g),90,350,13,2,5,70,0,1,2,0,gluten;high-fat,wheat;peanut
+pancakes,Pancakes,பேன்கேக்,पैनकेक,,international,eggetarian,bakery,2 pancakes with syrup (150 g),150,350,8,2,1.2,120,0,2,1,0,gluten;refined;added-sugar;dairy;lactose,wheat
+vegetable-soup,Vegetable soup,காய்கறி சூப்,वेज सूप,clear soup,international,vegan,soup,1 bowl (250 ml),250,80,2.5,1,3,30,15,1,0,0,vegetable,carrot;beans;cabbage;onion
+tomato-soup,Tomato soup,தக்காளி சூப்,टमाटर सूप,,international,vegetarian,soup,1 bowl (250 ml),250,110,3,1,2,40,20,1,1,0,vegetable,tomato;onion;garlic
+sweet-corn-soup,Sweet corn soup,ஸ்வீட் கார்ன் சூப்,स्वीट कॉर्न सूप,,pan-indian,vegan,soup,1 bowl (250 ml),250,130,3,0.8,2,15,5,1,0,0,,sweet corn;carrot;cabbage
+chicken-soup,Chicken soup,சிக்கன் சூப்,चिकन सूप,,pan-indian,non-vegetarian,soup,1 bowl (250 ml),250,120,12,1,1,20,3,1,0,1,,onion;garlic;pepper
+mutton-paya,Mutton paya soup,ஆட்டுக்கால் சூப்,पाया सूप,attukal soup,south,non-vegetarian,soup,1 bowl (250 ml),250,200,15,2,1,40,2,1,2,2,spicy;high-fat,onion;pepper;garlic
+salad,Cucumber and tomato salad,வெள்ளரி தக்காளி சாலட்,खीरा टमाटर सलाद,kachumber,pan-indian,vegan,vegetable,1 cup (120 g),120,30,1,0.4,1.5,25,8,0,0,0,vegetable;raw,cucumber;tomato;lemon
+green-salad,Green salad,பச்சை சாலட்,हरा सलाद,lettuce salad,international,vegan,vegetable,1 bowl (100 g),100,25,1.5,1,2,35,15,0,0,0,vegetable;raw,lettuce;cucumber;carrot;capsicum
+fruit-salad,Fruit salad,பழ சாலட்,फ्रूट सलाद,,pan-indian,vegan,fruit,1 bowl (150 g),150,90,1.2,0.4,3,20,40,2,0,0,fruit;raw,apple;banana;papaya;pomegranate;grape
+boiled-vegetables,Steamed vegetables,அவித்த காய்கறி,उबली सब्ज़ियाँ,,international,vegan,vegetable,1 cup (150 g),150,60,3,1,4,40,30,1,0,0,vegetable;high-fibre,broccoli;carrot;beans;cauliflower
+tofu-stir-fry,Tofu stir fry,டோஃபு வறுவல்,टोफू स्टर फ्राई,,international,vegan,legume,1 cup (180 g),180,200,16,3,3,300,20,1,1,1,legume;vegetable,soybean;capsicum;broccoli;garlic
+banana,Banana,வாழைப்பழம்,केला,vazhaipazham;kela,pan-indian,vegan,fruit,1 medium (100 g),100,105,1.3,0.3,3,6,10,1,0,0,fruit,banana
+papaya,Papaya,பப்பாளி,पपीता,,pan-indian,vegan,fruit,1 cup (150 g),150,60,0.9,0.3,2.5,30,90,0,0,0,fruit,papaya
+apple,Apple,ஆப்பிள்,सेब,seb,pan-indian,vegan,fruit,1 medium (180 g),180,95,0.5,0.2,4.4,11,8,2,0,0,fruit,apple
+guava,Guava,கொய்யா,अमरूद,koyya;peru,pan-indian,vegan,fruit,1 medium (100 g),100,68,2.6,0.3,5.4,18,200,1,0,0,fruit;high-fibre,guava
+mango,Mango,மாம்பழம்,आम,maambazham;aam,pan-indian,vegan,fruit,1 cup (165 g),165,100,1.4,0.3,2.6,18,60,2,0,0,fruit,mango
+orange,Orange,ஆரஞ்சு,संतरा,santra;narangi,pan-indian,vegan,fruit,1 medium (130 g),130,60,1.2,0.1,3,50,70,0,0,0,fruit,orange
+sweet-lime,Sweet lime,சாத்துக்குடி,मौसंबी,mosambi;sathukudi,pan-indian,vegan,fruit,1 medium (150 g),150,65,1,0.5,2.5,40,50,0,0,0,fruit,sweet lime
+watermelon,Watermelon,தர்பூசணி,तरबूज़,tarbooz,pan-indian,vegan,fruit,1 cup (150 g),150,45,0.9,0.4,0.6,10,12,2,0,0,fruit,watermelon
+muskmelon,Muskmelon,முலாம்பழம்,खरबूज़ा,cantaloupe,pan-indian,vegan,fruit,1 cup (160 g),160,55,1.3,0.3,1.4,14,55,0,0,0,fruit,muskmelon
+pineapple,Pineapple,அன்னாசி,अनानास,ananas,pan-indian,vegan,fruit,1 cup (165 g),165,82,0.9,0.5,2.3,21,79,0,0,0,fruit,pineapple
+grapes,Grapes,திராட்சை,अंगूर,angoor,pan-indian,vegan,fruit,1 cup (150 g),150,104,1.1,0.5,1.4,15,5,0,0,0,fruit,grape
+pomegranate,Pomegranate,மாதுளை,अनार,anar;mathulai,pan-indian,vegan,fruit,1/2 cup seeds (90 g),90,75,1.5,0.3,3.6,9,9,0,0,0,fruit,pomegranate
+sapota,Sapota,சப்போட்டா,चीकू,chikoo,pan-indian,vegan,fruit,1 medium (100 g),100,83,0.4,0.8,5.3,21,15,1,0,0,fruit;high-fibre,sapota
+jackfruit,Jackfruit,பலாப்பழம்,कटहल,pala pazham,south,vegan,fruit,1 cup (150 g),150,140,2.5,0.4,2.3,35,20,2,0,0,fruit,jackfruit
+custard-apple,Custard apple,சீதாப்பழம்,सीताफल,sitaphal,pan-indian,vegan,fruit,1 medium (100 g),100,95,2,0.6,4.4,30,36,1,0,0,fruit;high-fibre,custard apple
+pear,Pear,பேரிக்காய்,नाशपाती,naspati,pan-indian,vegan,fruit,1 medium (170 g),170,100,0.6,0.3,5.5,15,7,2,0,0,fruit;high-fibre,pear
+strawberries,Strawberries,ஸ்ட்ராபெர்ரி,स्ट्रॉबेरी,,international,vegan,fruit,1 cup (150 g),150,48,1,0.6,3,24,88,0,0,0,fruit,strawberry
+kiwi,Kiwi,கிவி,कीवी,,international,vegan,fruit,1 kiwi (75 g),75,45,0.8,0.2,2.3,25,70,0,0,0,fruit,kiwi
+litchi,Litchi,லிச்சி,लीची,lychee,pan-indian,vegan,fruit,10 fruits (100 g),100,66,0.8,0.3,1.3,5,70,1,0,0,fruit,litchi
+jamun,Jamun,நாவல் பழம்,जामुन,naval pazham;java plum,pan-indian,vegan,fruit,1 cup (100 g),100,60,0.7,0.2,0.6,15,18,0,0,0,fruit,jamun
+amla,Amla,நெல்லிக்காய்,आंवला,nellikai;gooseberry,pan-indian,vegan,fruit,2 fruits (50 g),50,22,0.4,0.6,1.7,12,300,0,0,0,fruit,amla
+tender-coconut-flesh,Tender coconut flesh,இளநீர் வழுக்கை,मलाई नारियल,,south,vegan,fruit,1/2 cup (80 g),80,80,1,0.5,2,10,2,0,2,0,fruit;high-fat,coconut
+avocado,Avocado,வெண்ணெய்ப் பழம்,एवोकाडो,butter fruit,international,vegan,fruit,1/2 fruit (100 g),100,160,2,0.6,6.7,12,10,1,2,0,fruit;high-fat;high-fibre,avocado
+dates,Dates,பேரீச்சம்பழம்,खजूर,khajoor;pericham pazham,pan-indian,vegan,nuts,3 dates (25 g),25,70,0.6,0.3,2,15,0,2,0,0,fruit;added-sugar,dates
+raisins,Raisins,உலர் திராட்சை,किशमिश,kishmish,pan-indian,vegan,nuts,1 tbsp (15 g),15,45,0.5,0.3,0.6,8,0,2,0,0,fruit,grape
+dried-figs,Dried figs,அத்திப்பழம்,अंजीर,anjeer,pan-indian,vegan,nuts,2 figs (30 g),30,75,1,0.6,3,48,0,2,0,0,fruit;high-fibre,fig
+peanuts,Roasted peanuts,வறுத்த வேர்க்கடலை,भुनी मूंगफली,groundnut;moongphali;verkadalai,pan-indian,vegan,nuts,handful (30 g),30,170,7.7,0.7,2.4,26,0,0,2,0,high-fat,peanut
+almonds,Almonds,பாதாம்,बादाम,badam,pan-indian,vegan,nuts,10 nuts (12 g),12,70,2.5,0.5,1.5,35,0,0,2,0,high-fat,almond
+cashews,Cashews,முந்திரி,काजू,kaju;mundhiri,pan-indian,vegan,nuts,10 nuts (15 g),15,85,2.7,1,0.5,6,0,2,2,0,high-fat,cashew
+walnuts,Walnuts,அக்ரூட்,अखरोट,akhrot,pan-indian,vegan,nuts,5 halves (15 g),15,100,2.3,0.4,1,15,0,0,2,0,high-fat,walnut
+pistachios,Pistachios,பிஸ்தா,पिस्ता,pista,pan-indian,vegan,nuts,20 nuts (15 g),15,85,3,0.6,1.5,16,1,2,2,0,high-fat,pistachio
+mixed-seeds,Mixed seeds,விதைகள் கலவை,मिक्स बीज,flax;chia;pumpkin seeds,international,vegan,nuts,1 tbsp (12 g),12,65,2.8,1,2.5,30,0,0,2,0,high-fat;high-fibre,flax seed;pumpkin seed;sunflower seed
+curd,Curd (plain yogurt),தயிர்,दही,thayir;dahi;yogurt;yoghurt,pan-indian,vegetarian,dairy,1 cup (200 g),200,120,7,0.1,0,250,1,1,1,0,fermented;probiotic;dairy;lactose,
+greek-yogurt,Greek yogurt,கிரீக் யோகர்ட்,ग्रीक योगर्ट,hung curd,international,vegetarian,dairy,1 cup (170 g),170,100,17,0.1,0,190,0,0,0,0,fermented;probiotic;dairy,
+buttermilk,Buttermilk (chaas),மோர்,छाछ,moru;mor;chaas;chaach,pan-indian,vegetarian,beverage,1 glass (250 ml),250,40,2,0.1,0,110,1,1,0,0,fermented;probiotic;dairy;lactose,curry leaves;ginger
+sweet-lassi,Sweet lassi,இனிப்பு லஸ்ஸி,मीठी लस्सी,lassi,north,vegetarian,beverage,1 glass (250 ml),250,220,7,0.2,0,250,1,1,1,0,fermented;dairy;lactose;added-sugar,
+mango-lassi,Mango lassi,மாம்பழ லஸ்ஸி,आम लस्सी,,north,vegetarian,beverage,1 glass (250 ml),250,260,7,0.3,1,240,20,2,1,0,fermented;dairy;lactose;added-sugar,mango
+kefir,Kefir,கெஃபிர்,केफिर,,international,vegetarian,dairy,1 cup (240 ml),240,110,9,0.1,0,300,1,1,1,0,fermented;probiotic;dairy,
+milk,Milk,பால்,दूध,paal;doodh,pan-indian,vegetarian,beverage,1 glass (250 ml),250,150,8,0.1,0,300,2,2,1,0,dairy;lactose,
+skimmed-milk,Skimmed milk,கொழுப்பு நீக்கிய பால்,स्किम्ड दूध,toned milk;low fat milk,pan-indian,vegetarian,beverage,1 glass (250 ml),250,85,8.5,0.1,0,300,2,2,0,0,dairy;lactose,
+soy-milk,Soy milk,சோயா பால்,सोया दूध,,international,vegan,beverage,1 glass (250 ml),250,100,7,1,1,300,0,1,1,0,legume,soybean
+almond-milk,Almond milk (unsweetened),பாதாம் பால்,बादाम दूध,,international,vegan,beverage,1 glass (250 ml),250,40,1,0.7,0.5,450,0,0,1,0,,almond
+oat-milk,Oat milk,ஓட்ஸ் பால்,ओट मिल्क,,international,vegan,beverage,1 glass (250 ml),250,120,3,0.3,2,350,0,1,1,0,whole-grain,oats
+paneer,Paneer,பனீர்,पनीर,cottage cheese,pan-indian,vegetarian,dairy,50 g,50,130,9,0.1,0,240,1,0,2,0,dairy,
+cheese-slice,Cheese slice,சீஸ்,चीज़ स्लाइस,processed cheese,international,vegetarian,dairy,1 slice (20 g),20,60,3.5,0.1,0,150,0,0,2,0,dairy;processed;high-fat,
+butter,Butter,வெண்ணெய்,मक्खन,makhan,pan-indian,vegetarian,condiment,1 tsp (5 g),5,36,0,0,0,1,0,0,2,0,dairy;high-fat,
+ghee,Ghee,நெய்,घी,clarified butter,pan-indian,vegetarian,condiment,1 tsp (5 g),5,45,0,0,0,0,0,0,2,0,dairy;high-fat,
+badam-milk,Badam milk,பாதாம் பால் (சூடு),बादाम दूध,,south,vegetarian,beverage,1 glass (250 ml),250,230,9,0.6,1,300,1,2,2,0,dairy;lactose;added-sugar,almond;saffron;cardamom
+turmeric-milk,Turmeric milk,மஞ்சள் பால்,हल्दी दूध,haldi doodh;golden milk,pan-indian,vegetarian,beverage,1 glass (250 ml),250,170,8,1,0.5,300,2,2,1,0,dairy;lactose,turmeric;pepper
+banana-milkshake,Banana milkshake,வாழைப்பழ மில்க்ஷேக்,केला शेक,,pan-indian,vegetarian,beverage,1 glass (300 ml),300,280,9,0.5,2,300,10,2,1,0,dairy;lactose;added-sugar,banana
+chocolate-milkshake,Chocolate milkshake,சாக்லேட் மில்க்ஷேக்,चॉकलेट शेक,,international,vegetarian,beverage,1 glass (300 ml),300,380,10,1,1,320,1,2,2,0,dairy;lactose;added-sugar;processed,cocoa
+cold-coffee,Cold coffee,கோல்ட் காபி,कोल्ड कॉफ़ी,,international,vegetarian,beverage,1 glass (300 ml),300,220,7,0.2,0,250,1,2,1,0,dairy;lactose;added-sugar;caffeine,coffee
+protein-shake,Whey protein shake,புரத ஷேக்,प्रोटीन शेक,whey,international,vegetarian,beverage,1 scoop in water (300 ml),300,120,24,0.5,1,120,0,1,0,0,dairy;processed,
+smoothie,Fruit smoothie,ஸ்மூத்தி,स्मूदी,,international,vegetarian,beverage,1 glass (300 ml),300,200,6,0.6,3,180,30,2,0,0,fruit;dairy;lactose,banana;strawberry
+masala-chai,Masala chai,மசாலா டீ,मसाला चाय,tea;chai;teh,pan-indian,vegetarian,beverage,1 cup (150 ml),150,90,2,0.1,0,70,0,1,1,1,dairy;lactose;caffeine;added-sugar,tea;ginger;cardamom
+black-tea,Black tea,கருப்பு டீ,काली चाय,sulaimani;kattan chaya,pan-indian,vegan,beverage,1 cup (150 ml),150,2,0,0,0,0,0,0,0,0,caffeine,tea
+lemon-tea,Lemon tea,லெமன் டீ,नींबू चाय,,pan-indian,vegan,beverage,1 cup (150 ml),150,35,0,0,0,0,5,0,0,0,caffeine;added-sugar,tea;lemon
+green-tea,Green tea,கிரீன் டீ,ग्रीन टी,,international,vegan,beverage,1 cup (200 ml),200,2,0,0.2,0,0,0,0,0,0,caffeine,tea
+herbal-tea,Tulsi herbal tea,துளசி டீ,तुलसी चाय,kashayam;kadha,pan-indian,vegan,beverage,1 cup (200 ml),200,5,0,0.2,0,5,1,0,0,1,,tulsi;ginger;pepper
+black-coffee,Black coffee,கருப்பு காபி,ब्लैक कॉफ़ी,americano,international,vegan,beverage,1 cup (200 ml),200,4,0.3,0.1,0,5,0,0,0,0,caffeine,coffee
+instant-coffee,Instant coffee with milk,இன்ஸ்டன்ட் காபி,इंस्टेंट कॉफ़ी,nescafe,pan-indian,vegetarian,beverage,1 cup (150 ml),150,70,3,0.1,0,110,0,1,1,0,dairy;lactose;caffeine;added-sugar,coffee
+cappuccino,Cappuccino,கப்புசினோ,कैपुचीनो,latte,international,vegetarian,beverage,1 cup (240 ml),240,120,6,0.2,0,200,0,1,1,0,dairy;lactose;caffeine,coffee
+hot-chocolate,Hot chocolate,ஹாட் சாக்லேட்,हॉट चॉकलेट,cocoa drink,international,vegetarian,beverage,1 cup (250 ml),250,190,8,1,2,250,0,2,2,0,dairy;lactose;added-sugar,cocoa
+coconut-water,Tender coconut water,இளநீர்,नारियल पानी,elaneer;nariyal pani,pan-indian,vegan,beverage,1 glass (250 ml),250,45,0.5,0.3,0,40,3,1,0,0,,coconut
+lemon-water,Lemon water,எலுமிச்சை தண்ணீர்,नींबू पानी,nimbu pani;lime juice,pan-indian,vegan,juice,1 glass (250 ml),250,25,0.1,0.1,0.1,5,20,0,0,0,,lemon
+sweet-lemonade,Sweet lime soda,சோடா எலுமிச்சை,नींबू सोडा,lime soda;shikanji,pan-indian,vegan,juice,1 glass (250 ml),250,100,0.1,0.1,0,5,15,0,0,0,added-sugar;carbonated,lemon
+orange-juice,Fresh orange juice,ஆரஞ்சு ஜூஸ்,संतरे का जूस,,pan-indian,vegan,juice,1 glass (250 ml),250,110,1.7,0.5,0.5,25,120,1,0,0,fruit,orange
+mosambi-juice,Sweet lime juice,சாத்துக்குடி ஜூஸ்,मौसंबी जूस,mosambi juice,pan-indian,vegan,juice,1 glass (250 ml),250,100,1,0.5,0.5,30,80,1,0,0,fruit,sweet lime
+watermelon-juice,Watermelon juice,தர்பூசணி ஜூஸ்,तरबूज़ का जूस,,pan-indian,vegan,juice,1 glass (250 ml),250,75,1.5,0.6,0.5,18,20,2,0,0,fruit,watermelon
+sugarcane-juice,Sugarcane juice,கரும்பு சாறு,गन्ने का रस,ganne ka ras,pan-indian,vegan,juice,1 glass (250 ml),250,180,0.3,1,0,25,5,1,0,0,added-sugar,sugarcane;ginger;lemon
+pomegranate-juice,Pomegranate juice,மாதுளை ஜூஸ்,अनार का जूस,,pan-indian,vegan,juice,1 glass (250 ml),250,135,0.4,0.3,0.3,28,1,0,0,0,fruit,pomegranate
+packaged-mango-drink,Packaged mango drink,மாம்பழ பானம்,मैंगो ड्रिंक,mango juice;fruit drink,pan-indian,vegan,juice,1 glass (250 ml),250,150,0,0.2,0.3,5,10,2,0,0,added-sugar;processed,mango
+packaged-apple-juice,Packaged apple juice,ஆப்பிள் ஜூஸ்,सेब का जूस,,international,vegan,juice,1 glass (250 ml),250,115,0.3,0.3,0.5,20,5,2,0,0,added-sugar;processed,apple
+jaljeera,Jaljeera,ஜல்ஜீரா,जलजीरा,,north,vegan,juice,1 glass (250 ml),250,30,0.2,1,0.3,10,5,0,0,1,,cumin;mint;lemon
+aam-panna,Aam panna,ஆம் பன்னா,आम पन्ना,raw mango drink,north,vegan,juice,1 glass (250 ml),250,120,0.4,0.3,1,10,25,2,0,0,added-sugar,raw mango;cumin;mint
+sattu-drink,Sattu drink,சத்து பானம்,सत्तू शरबत,,east,vegan,beverage,1 glass (250 ml),250,140,8,2.5,5,30,5,1,0,0,legume;high-fibre,roasted gram;lemon;cumin
+kanji,Kanji (fermented carrot drink),காஞ்சி,कांजी,,north,vegan,beverage,1 glass (200 ml),200,30,0.5,0.3,0.5,15,3,0,0,1,fermented;probiotic,black carrot;mustard seed
+kombucha,Kombucha,கொம்புச்சா,कोम्बुचा,,international,vegan,beverage,1 bottle (250 ml),250,35,0,0,0,0,0,0,0,0,fermented;probiotic;caffeine,tea
+cola,Cola,கோலா,कोला,soft drink;coke;pepsi,international,vegan,soft-drink,1 can (330 ml),330,140,0,0,0,0,0,2,0,0,added-sugar;carbonated;caffeine;processed,
+diet-cola,Diet cola,டயட் கோலா,डाइट कोला,zero sugar cola,international,vegan,soft-drink,1 can (330 ml),330,1,0,0,0,0,0,1,0,0,carbonated;caffeine;processed,
+lemon-soda-drink,Lemon-lime soft drink,லெமன் சோடா பானம்,लेमन सोडा,sprite;7up,international,vegan,soft-drink,1 can (330 ml),330,140,0,0,0,0,0,2,0,0,added-sugar;carbonated;processed,
+orange-soda,Orange soft drink,ஆரஞ்சு சோடா,ऑरेंज सोडा,fanta,international,vegan,soft-drink,1 can (330 ml),330,160,0,0,0,0,0,2,0,0,added-sugar;carbonated;processed,
+soda-water,Soda water,சோடா,सोडा वॉटर,club soda,international,vegan,soft-drink,1 glass (250 ml),250,0,0,0,0,10,0,0,0,0,carbonated,
+energy-drink,Energy drink,எனர்ஜி டிரிங்க்,एनर्जी ड्रिंक,,international,vegan,soft-drink,1 can (250 ml),250,115,0,0,0,0,0,2,0,0,added-sugar;carbonated;caffeine;processed,
+iced-tea,Iced tea,ஐஸ்டு டீ,आइस्ड टी,,international,vegan,soft-drink,1 glass (300 ml),300,90,0,0,0,0,5,2,0,0,added-sugar;caffeine;processed,tea;lemon
+sports-drink,Sports drink,ஸ்போர்ட்ஸ் பானம்,स्पोर्ट्स ड्रिंक,electrolyte drink,international,vegan,soft-drink,1 bottle (500 ml),500,130,0,0,0,0,0,2,0,0,added-sugar;processed,
+beer,Beer,பீர்,बियर,,international,vegan,alcohol,1 bottle (330 ml),330,150,1.5,0.1,0,15,0,2,0,0,alcohol;gluten;carbonated,barley
+wine,Wine,ஒயின்,वाइन,red wine;white wine,international,vegan,alcohol,1 glass (150 ml),150,125,0.1,0.7,0,10,0,1,0,0,alcohol,grape
+spirits,Spirits (whisky or rum),விஸ்கி,व्हिस्की,whisky;rum;vodka;brandy,international,vegan,alcohol,1 peg (60 ml),60,140,0,0,0,0,0,0,0,0,alcohol,
+toddy,Toddy (palm wine),கள்,ताड़ी,kallu;palm toddy,south,vegan,alcohol,1 glass (250 ml),250,90,0.5,0.2,0,10,5,1,0,0,alcohol;fermented,palm
+mango-pickle,Mango pickle,மாங்காய் ஊறுகாய்,आम का अचार,avakaya;achar,pan-indian,vegan,condiment,1 tsp (10 g),10,20,0.1,0.2,0.3,3,1,0,2,3,spicy;high-fat,raw mango;mustard seed;red chilli
+lemon-pickle,Lemon pickle,எலுமிச்சை ஊறுகாய்,नींबू का अचार,,pan-indian,vegan,condiment,1 tsp (10 g),10,15,0.1,0.2,0.4,5,3,0,1,3,spicy,lemon;red chilli
+tomato-ketchup,Tomato ketchup,தக்காளி கெட்சப்,टमाटर सॉस,sauce;ketchup,international,vegan,condiment,1 tbsp (15 g),15,17,0.2,0.1,0.1,3,1,1,0,0,added-sugar;processed,tomato
+mayonnaise,Mayonnaise,மயோனைஸ்,मेयोनेज़,mayo,international,eggetarian,condiment,1 tbsp (15 g),15,95,0.1,0,0,1,0,0,2,0,high-fat;processed,
+honey,Honey,தேன்,शहद,then;shahad,pan-indian,vegetarian,condiment,1 tsp (7 g),7,21,0,0,0,0,0,2,0,0,added-sugar,
+jaggery,Jaggery,வெல்லம்,गुड़,vellam;gur,pan-indian,vegan,condiment,1 tbsp (15 g),15,57,0,0.4,0,12,0,0,0,0,added-sugar,sugarcane
+sugar,Sugar,சர்க்கரை,चीनी,,pan-indian,vegan,condiment,1 tsp (5 g),5,20,0,0,0,0,0,0,0,0,added-sugar,

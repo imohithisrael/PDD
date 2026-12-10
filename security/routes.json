@@ -1,0 +1,502 @@
+[
+ {
+  "method": "GET",
+  "path": "/health",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/register",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/refresh",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/logout",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/forgot-password",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/reset-password",
+  "public": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/logout-all",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/auth/demo",
+  "public": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/auth/me",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/users/profile",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/users/profile",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/users/preferences",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/users/account",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/gut-score/calculate",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/gut-score/latest",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/gut-score/history",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/ai/food-reaction",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/ai/digestion-analysis",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/ai/bloating-analysis",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/ai/ibs-risk-explorer",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/ai/personalised-insights",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/best-worst-days",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/food-badges",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/insights",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/predictions/history",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/predictions/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/ai/predictions/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/ai/model-card",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dashboard/overview",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dashboard/analytics",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dashboard/logging-calendar",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dashboard/recent-activity",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/dashboard/digital-gut-twin",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/reports/generate",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/reports",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/reports/:id/preview",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/reports/:id/download",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/reports/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/data/import/kinds",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/data/import/template/:kind",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/data/import/:kind",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/data/export/all",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/contact",
+  "public": true
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/foods",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/foods/categories",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/foods/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/my-foods/as-catalogue",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/my-foods",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/my-foods",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/my-foods/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/my-foods/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/my-foods/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/meals",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/meals",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/meals/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/meals/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/meals/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/symptoms",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/symptoms",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/symptoms/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/symptoms/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/symptoms/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/hydration",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/hydration",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/hydration/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/hydration/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/hydration/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/wellness/sleep",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/wellness/sleep",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/wellness/sleep/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/wellness/sleep/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/wellness/sleep/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/wellness/mood",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/wellness/mood",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/wellness/mood/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/wellness/mood/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/wellness/mood/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/stool",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/stool",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/stool/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/stool/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/stool/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/cravings",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/cravings",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/cravings/:id",
+  "public": false
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/cravings/:id",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/cravings/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/body",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/nutrients",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/recommendations/probiotic",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/meal-plan",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/water-schedule",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/challenges",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/challenges",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/challenges/:id",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/challenges/:id/days",
+  "public": false
+ },
+ {
+  "method": "POST",
+  "path": "/api/v1/challenges/:id/stop",
+  "public": false
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/v1/challenges/:id",
+  "public": false
+ },
+ {
+  "method": "GET",
+  "path": "/api/v1/cravings-summary",
+  "public": false
+ }
+]

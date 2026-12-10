@@ -1,0 +1,181 @@
+{
+  "modelId": "food_reaction",
+  "title": "Food reaction classifier",
+  "version": "food_reaction-1.0.0",
+  "algorithm": "Logistic Regression",
+  "features": [
+    "fodmap",
+    "fat",
+    "spice",
+    "lactose",
+    "gluten",
+    "fermented",
+    "fibre_g",
+    "portion",
+    "prev_reaction_rate",
+    "exposures"
+  ],
+  "featureLabels": {
+    "fodmap": "FODMAP level of the meal",
+    "fat": "Fat level of the meal",
+    "spice": "Spice level of the meal",
+    "lactose": "Contains lactose",
+    "gluten": "Contains gluten",
+    "fermented": "Contains fermented food",
+    "fibre_g": "Fibre in the meal (g)",
+    "portion": "Portion size",
+    "prev_reaction_rate": "Share of past exposures followed by a reaction",
+    "exposures": "Times this kind of food was eaten before"
+  },
+  "classes": [
+    "no-reaction",
+    "reaction"
+  ],
+  "medians": {
+    "fodmap": 1.0,
+    "fat": 1.0,
+    "spice": 1.0,
+    "lactose": 0.0,
+    "gluten": 0.0,
+    "fermented": 0.0,
+    "fibre_g": 6.1,
+    "portion": 2.0,
+    "prev_reaction_rate": 0.429,
+    "exposures": 6.0
+  },
+  "metrics": {
+    "accuracy": 0.7462,
+    "precision_macro": 0.7471,
+    "recall_macro": 0.746,
+    "f1_macro": 0.7459,
+    "roc_auc": 0.8028,
+    "per_class": {
+      "no-reaction": {
+        "precision": 0.7347,
+        "recall": 0.7767,
+        "support": 403
+      },
+      "reaction": {
+        "precision": 0.7594,
+        "recall": 0.7154,
+        "support": 397
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "no-reaction",
+        "reaction"
+      ],
+      "matrix": [
+        [
+          313,
+          90
+        ],
+        [
+          113,
+          284
+        ]
+      ]
+    },
+    "cv_f1_macro": {
+      "mean": 0.7167,
+      "std": 0.0102,
+      "folds": 5
+    },
+    "baselines": {
+      "majority_class": {
+        "predicts": "no-reaction",
+        "accuracy": 0.5038,
+        "precision_macro": 0.2519,
+        "recall_macro": 0.5,
+        "f1_macro": 0.335
+      },
+      "rule_layer": {
+        "accuracy": 0.6887,
+        "precision_macro": 0.6904,
+        "recall_macro": 0.6891,
+        "f1_macro": 0.6883
+      }
+    }
+  },
+  "featureImportance": [
+    {
+      "feature": "prev_reaction_rate",
+      "label": "Share of past exposures followed by a reaction",
+      "importance": 0.3813
+    },
+    {
+      "feature": "fodmap",
+      "label": "FODMAP level of the meal",
+      "importance": 0.2027
+    },
+    {
+      "feature": "portion",
+      "label": "Portion size",
+      "importance": 0.1372
+    },
+    {
+      "feature": "fat",
+      "label": "Fat level of the meal",
+      "importance": 0.0901
+    },
+    {
+      "feature": "fermented",
+      "label": "Contains fermented food",
+      "importance": 0.0517
+    },
+    {
+      "feature": "spice",
+      "label": "Spice level of the meal",
+      "importance": 0.0512
+    },
+    {
+      "feature": "lactose",
+      "label": "Contains lactose",
+      "importance": 0.0356
+    },
+    {
+      "feature": "exposures",
+      "label": "Times this kind of food was eaten before",
+      "importance": 0.0261
+    },
+    {
+      "feature": "fibre_g",
+      "label": "Fibre in the meal (g)",
+      "importance": 0.0162
+    },
+    {
+      "feature": "gluten",
+      "label": "Contains gluten",
+      "importance": 0.008
+    }
+  ],
+  "dataset": {
+    "file": "datasets/food_reaction_synthetic.csv",
+    "rows": 4000,
+    "train": 3200,
+    "test": 800,
+    "synthetic": true,
+    "labelCounts": {
+      "no-reaction": 2013,
+      "reaction": 1987
+    }
+  },
+  "split": {
+    "method": "stratified train/test",
+    "testSize": 0.2,
+    "seed": 42
+  },
+  "trainedAt": "2026-12-09T12:58:18+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1"
+  },
+  "intendedUse": "Educational demonstration of an ML pipeline inside GutGenome. Not for diagnosis or treatment.",
+  "limitations": [
+    "Trained on synthetic data whose labels come from a known formula. High scores show the model learned that formula, not real biology.",
+    "Not validated on real people. Results must not be treated as medical findings.",
+    "Confidence is how strongly the model leans to one class, not the chance of having any condition."
+  ],
+  "sha256": "6c27da3651f745101a995aff53f9a37140035ad66a55cde80ca3e89e600f4f1b"
+}

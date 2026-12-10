@@ -1,0 +1,82 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/poppins/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens from the GutGenome brief, stored as RGB triplets so Tailwind can add opacity. */
+:root {
+  --primary: 20 83 45;        /* #14532D */
+  --primary-ink: 255 255 255;
+  --secondary: 15 118 110;    /* #0F766E */
+  --accent: 220 252 231;      /* #DCFCE7 */
+  --bg: 248 250 248;          /* #F8FAF8 */
+  --surface: 255 255 255;
+  --sunken: 241 245 242;
+  --ink: 32 42 37;            /* #202A25 */
+  --muted: 100 116 107;       /* #64746B */
+  --line: 229 234 230;        /* #E5EAE6 */
+  --warn: 217 119 6;          /* #D97706 */
+  --danger: 220 38 38;        /* #DC2626 */
+  --good: 22 128 61;
+  --amber: 202 138 4;
+  --plate: 244 239 230;       /* warm backing behind food pictures */
+  color-scheme: light;
+}
+
+.dark {
+  --primary: 74 222 128;
+  --primary-ink: 6 30 16;
+  --secondary: 45 212 191;
+  --accent: 20 52 34;
+  --bg: 12 17 14;
+  --surface: 20 27 23;
+  --sunken: 16 22 19;
+  --ink: 226 234 229;
+  --muted: 148 163 154;
+  --line: 38 50 43;
+  --warn: 251 191 36;
+  --danger: 248 113 113;
+  --good: 74 222 128;
+  --amber: 250 204 21;
+  --plate: 52 48 41;
+  color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+h1, h2, h3 { @apply text-ink; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid rgb(var(--secondary)); outline-offset: 2px; border-radius: 4px; }
+/* main gets focus after navigation so screen readers start at the new page; it needs no visible ring */
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-primary text-primary-ink hover:bg-primary/90; }
+  .btn-quiet { @apply btn border border-line bg-surface text-ink hover:bg-sunken; }
+  .btn-ghost { @apply btn text-ink hover:bg-sunken; }
+  .btn-danger { @apply btn bg-danger text-white hover:bg-danger/90; }
+  .input { @apply w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20; }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .hint { @apply mt-1 text-xs text-muted; }
+  .field-error { @apply mt-1 text-xs text-danger; }
+  .panel { @apply rounded-md border border-line bg-surface; }
+  .section-title { @apply text-base font-semibold text-ink; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Scrolling table boxes become the containing block for screen-reader-only text inside them.
+   Without this, that absolutely positioned text sat outside the box and made phones scroll sideways. */
+.overflow-x-auto {
+  position: relative;
+}

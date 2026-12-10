@@ -1,0 +1,71 @@
+# Project-specific Semgrep rules, run alongside the public rule packs in CI.
+rules:
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval or new Function runs strings as code (CWE-95)
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: js-child-process
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Running shell commands from the API (CWE-78)
+    pattern-either:
+      - pattern: require('child_process')
+      - pattern: import $X from 'child_process'
+      - pattern: import { $X } from 'child_process'
+      - pattern: import $X from 'node:child_process'
+      - pattern: import { $X } from 'node:child_process'
+  - id: jwt-verify-no-algorithms
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: jwt.verify without an algorithms list accepts any algorithm the token names (CWE-347)
+    patterns:
+      - pattern: jwt.verify($T, $S)
+  - id: mongo-where
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: $where runs JavaScript inside MongoDB (CWE-943)
+    pattern: |
+      { $where: ... }
+  - id: regex-from-request
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: A regular expression built straight from request data can be abused (CWE-1333); escape it first
+    patterns:
+      - pattern: new RegExp($REQ.query.$X, ...)
+  - id: reflected-response
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Sending request data straight back as the response body (CWE-79)
+    pattern-either:
+      - pattern: $RES.send($REQ.query.$X)
+      - pattern: $RES.send($REQ.body.$X)
+  - id: react-dangerous-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: dangerouslySetInnerHTML renders raw HTML (CWE-79)
+    pattern: <$EL dangerouslySetInnerHTML={...} />
+  - id: hardcoded-jwt-secret
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: JWT signed with a literal secret (CWE-798)
+    pattern: jwt.sign($P, "...", ...)
+  - id: flask-debug
+    languages: [python]
+    severity: ERROR
+    message: Flask debug mode exposes a code console (CWE-489)
+    pattern: $APP.run(..., debug=True, ...)
+  - id: python-unsafe-load
+    languages: [python]
+    severity: ERROR
+    message: Unsafe deserialisation (CWE-502). joblib/pickle files must only come from the project itself.
+    pattern-either:
+      - pattern: yaml.load($X)
+      - pattern: pickle.loads(...)
+  - id: python-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True (CWE-78)
+    pattern: subprocess.$F(..., shell=True, ...)

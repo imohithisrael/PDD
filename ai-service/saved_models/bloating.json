@@ -1,0 +1,181 @@
+{
+  "modelId": "bloating",
+  "title": "Bloating pattern classifier",
+  "version": "bloating-1.0.0",
+  "algorithm": "Random Forest",
+  "features": [
+    "fodmap",
+    "fibre_g",
+    "fat",
+    "fermented",
+    "eating_speed",
+    "portion",
+    "sleep_hours",
+    "stress",
+    "bloating_history_rate",
+    "meal_hour"
+  ],
+  "featureLabels": {
+    "fodmap": "FODMAP level of the meal",
+    "fibre_g": "Fibre in the meal (g)",
+    "fat": "Fat level of the meal",
+    "fermented": "Contains fermented food",
+    "eating_speed": "Eating speed (1 slow, 3 fast)",
+    "portion": "Portion size",
+    "sleep_hours": "Hours slept last night",
+    "stress": "Stress rating",
+    "bloating_history_rate": "Share of recent days with bloating",
+    "meal_hour": "Hour of the day the meal is eaten"
+  },
+  "classes": [
+    "no-bloating",
+    "bloating"
+  ],
+  "medians": {
+    "fodmap": 1.0,
+    "fibre_g": 6.0,
+    "fat": 1.0,
+    "fermented": 0.0,
+    "eating_speed": 2.0,
+    "portion": 2.0,
+    "sleep_hours": 6.8,
+    "stress": 5.0,
+    "bloating_history_rate": 0.241,
+    "meal_hour": 14.0
+  },
+  "metrics": {
+    "accuracy": 0.6488,
+    "precision_macro": 0.6467,
+    "recall_macro": 0.6467,
+    "f1_macro": 0.6467,
+    "roc_auc": 0.7131,
+    "per_class": {
+      "no-bloating": {
+        "precision": 0.6729,
+        "recall": 0.6744,
+        "support": 430
+      },
+      "bloating": {
+        "precision": 0.6206,
+        "recall": 0.6189,
+        "support": 370
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "no-bloating",
+        "bloating"
+      ],
+      "matrix": [
+        [
+          290,
+          140
+        ],
+        [
+          141,
+          229
+        ]
+      ]
+    },
+    "cv_f1_macro": {
+      "mean": 0.6326,
+      "std": 0.0227,
+      "folds": 5
+    },
+    "baselines": {
+      "majority_class": {
+        "predicts": "no-bloating",
+        "accuracy": 0.5375,
+        "precision_macro": 0.2687,
+        "recall_macro": 0.5,
+        "f1_macro": 0.3496
+      },
+      "rule_layer": {
+        "accuracy": 0.575,
+        "precision_macro": 0.6929,
+        "recall_macro": 0.542,
+        "f1_macro": 0.4478
+      }
+    }
+  },
+  "featureImportance": [
+    {
+      "feature": "bloating_history_rate",
+      "label": "Share of recent days with bloating",
+      "importance": 0.2188
+    },
+    {
+      "feature": "fodmap",
+      "label": "FODMAP level of the meal",
+      "importance": 0.1976
+    },
+    {
+      "feature": "fibre_g",
+      "label": "Fibre in the meal (g)",
+      "importance": 0.1359
+    },
+    {
+      "feature": "sleep_hours",
+      "label": "Hours slept last night",
+      "importance": 0.0978
+    },
+    {
+      "feature": "meal_hour",
+      "label": "Hour of the day the meal is eaten",
+      "importance": 0.0862
+    },
+    {
+      "feature": "portion",
+      "label": "Portion size",
+      "importance": 0.0768
+    },
+    {
+      "feature": "stress",
+      "label": "Stress rating",
+      "importance": 0.0642
+    },
+    {
+      "feature": "eating_speed",
+      "label": "Eating speed (1 slow, 3 fast)",
+      "importance": 0.0607
+    },
+    {
+      "feature": "fat",
+      "label": "Fat level of the meal",
+      "importance": 0.0477
+    },
+    {
+      "feature": "fermented",
+      "label": "Contains fermented food",
+      "importance": 0.0144
+    }
+  ],
+  "dataset": {
+    "file": "datasets/bloating_synthetic.csv",
+    "rows": 4000,
+    "train": 3200,
+    "test": 800,
+    "synthetic": true,
+    "labelCounts": {
+      "no-bloating": 2151,
+      "bloating": 1849
+    }
+  },
+  "split": {
+    "method": "stratified train/test",
+    "testSize": 0.2,
+    "seed": 42
+  },
+  "trainedAt": "2026-12-09T12:58:22+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1"
+  },
+  "intendedUse": "Educational demonstration of an ML pipeline inside GutGenome. Not for diagnosis or treatment.",
+  "limitations": [
+    "Trained on synthetic data whose labels come from a known formula. High scores show the model learned that formula, not real biology.",
+    "Not validated on real people. Results must not be treated as medical findings.",
+    "Confidence is how strongly the model leans to one class, not the chance of having any condition."
+  ],
+  "sha256": "6969b0ff1ade784bf79d33405b798ed97b41a706b0f43bf6f06d58b24ee00e57"
+}

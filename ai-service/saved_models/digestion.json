@@ -1,0 +1,204 @@
+{
+  "modelId": "digestion",
+  "title": "Digestive symptom pattern classifier",
+  "version": "digestion-1.0.0",
+  "algorithm": "Random Forest",
+  "features": [
+    "fodmap",
+    "fat",
+    "spice",
+    "lactose",
+    "gluten",
+    "fibre_g",
+    "portion",
+    "meal_hour",
+    "sleep_hours",
+    "stress",
+    "prev_symptom_score"
+  ],
+  "featureLabels": {
+    "fodmap": "FODMAP level of the meal",
+    "fat": "Fat level of the meal",
+    "spice": "Spice level of the meal",
+    "lactose": "Contains lactose",
+    "gluten": "Contains gluten",
+    "fibre_g": "Fibre in the meal (g)",
+    "portion": "Portion size",
+    "meal_hour": "Hour of the day the meal is eaten",
+    "sleep_hours": "Hours slept last night",
+    "stress": "Stress rating",
+    "prev_symptom_score": "Average symptom severity over the last 7 days"
+  },
+  "classes": [
+    "settled",
+    "mild-discomfort",
+    "marked-discomfort"
+  ],
+  "medians": {
+    "fodmap": 0.5,
+    "fat": 1.0,
+    "spice": 1.0,
+    "lactose": 0.0,
+    "gluten": 0.0,
+    "fibre_g": 6.1,
+    "portion": 2.0,
+    "meal_hour": 15.0,
+    "sleep_hours": 6.8,
+    "stress": 5.0,
+    "prev_symptom_score": 2.0
+  },
+  "metrics": {
+    "accuracy": 0.5775,
+    "precision_macro": 0.535,
+    "recall_macro": 0.5585,
+    "f1_macro": 0.5427,
+    "roc_auc": 0.756,
+    "per_class": {
+      "settled": {
+        "precision": 0.7194,
+        "recall": 0.705,
+        "support": 400
+      },
+      "mild-discomfort": {
+        "precision": 0.4201,
+        "recall": 0.3594,
+        "support": 256
+      },
+      "marked-discomfort": {
+        "precision": 0.4656,
+        "recall": 0.6111,
+        "support": 144
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "settled",
+        "mild-discomfort",
+        "marked-discomfort"
+      ],
+      "matrix": [
+        [
+          282,
+          84,
+          34
+        ],
+        [
+          97,
+          92,
+          67
+        ],
+        [
+          13,
+          43,
+          88
+        ]
+      ]
+    },
+    "cv_f1_macro": {
+      "mean": 0.503,
+      "std": 0.0187,
+      "folds": 5
+    },
+    "baselines": {
+      "majority_class": {
+        "predicts": "settled",
+        "accuracy": 0.5,
+        "precision_macro": 0.1667,
+        "recall_macro": 0.3333,
+        "f1_macro": 0.2222
+      },
+      "rule_layer": {
+        "accuracy": 0.4325,
+        "precision_macro": 0.538,
+        "recall_macro": 0.5013,
+        "f1_macro": 0.4407
+      }
+    }
+  },
+  "featureImportance": [
+    {
+      "feature": "prev_symptom_score",
+      "label": "Average symptom severity over the last 7 days",
+      "importance": 0.2114
+    },
+    {
+      "feature": "fodmap",
+      "label": "FODMAP level of the meal",
+      "importance": 0.1329
+    },
+    {
+      "feature": "fibre_g",
+      "label": "Fibre in the meal (g)",
+      "importance": 0.1053
+    },
+    {
+      "feature": "sleep_hours",
+      "label": "Hours slept last night",
+      "importance": 0.104
+    },
+    {
+      "feature": "stress",
+      "label": "Stress rating",
+      "importance": 0.0977
+    },
+    {
+      "feature": "meal_hour",
+      "label": "Hour of the day the meal is eaten",
+      "importance": 0.0949
+    },
+    {
+      "feature": "fat",
+      "label": "Fat level of the meal",
+      "importance": 0.0912
+    },
+    {
+      "feature": "spice",
+      "label": "Spice level of the meal",
+      "importance": 0.058
+    },
+    {
+      "feature": "portion",
+      "label": "Portion size",
+      "importance": 0.0473
+    },
+    {
+      "feature": "lactose",
+      "label": "Contains lactose",
+      "importance": 0.0359
+    },
+    {
+      "feature": "gluten",
+      "label": "Contains gluten",
+      "importance": 0.0216
+    }
+  ],
+  "dataset": {
+    "file": "datasets/digestion_synthetic.csv",
+    "rows": 4000,
+    "train": 3200,
+    "test": 800,
+    "synthetic": true,
+    "labelCounts": {
+      "settled": 2000,
+      "mild-discomfort": 1280,
+      "marked-discomfort": 720
+    }
+  },
+  "split": {
+    "method": "stratified train/test",
+    "testSize": 0.2,
+    "seed": 42
+  },
+  "trainedAt": "2026-12-09T12:58:18+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1"
+  },
+  "intendedUse": "Educational demonstration of an ML pipeline inside GutGenome. Not for diagnosis or treatment.",
+  "limitations": [
+    "Trained on synthetic data whose labels come from a known formula. High scores show the model learned that formula, not real biology.",
+    "Not validated on real people. Results must not be treated as medical findings.",
+    "Confidence is how strongly the model leans to one class, not the chance of having any condition."
+  ],
+  "sha256": "931b69a893d61a7afb779c757ffb6f53dde882c19a3b7b88e27378ddb73d79b7"
+}

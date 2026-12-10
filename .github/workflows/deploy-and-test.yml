@@ -1,0 +1,190 @@
+# Build -> deploy to GitHub Pages -> verify the live site -> Selenium E2E against it -> reports.
+#
+# Repository set-up (once):
+#   Settings > Pages > Build and deployment > Source: GitHub Actions
+#   Settings > Actions > General > Workflow permissions: Read and write
+#   Settings > Secrets and variables > Actions > Variables:
+#       API_URL   the deployed API, for example https://gutgenome-api.onrender.com  (see render.yaml)
+#   Optional secret E2E_PASSWORD for the throwaway test accounts (a default is used otherwise).
+# The API must list https://<user>.github.io in CLIENT_ORIGIN, or the browser blocks its requests.
+name: Deploy and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push results to the test-history branch
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  API_URL: ${{ vars.API_URL }}
+
+jobs:
+  build:
+    name: Build and static analysis
+    runs-on: ubuntu-latest
+    outputs:
+      base_path: ${{ steps.pages.outputs.base_path }}
+    steps:
+      - name: Stage 1 - Checkout
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Stage 2 - Install dependencies
+        run: |
+          npm ci --prefix frontend
+          npm ci --prefix backend
+
+      - name: Stage 4 - Static analysis (type checks and unit tests)
+        run: |
+          npm run --prefix frontend typecheck
+          npm test --prefix frontend
+          npm run --prefix backend typecheck
+          npm run --prefix backend test:unit
+          python3 -m pip install --quiet pyflakes
+          python3 -m pyflakes automation
+
+      - name: Configure Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Stage 3 - Build the web app
+        env:
+          VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          VITE_API_URL: ${{ vars.API_URL && format('{0}/api/v1', vars.API_URL) || '' }}
+        run: |
+          if [ -z "$VITE_API_URL" ]; then unset VITE_API_URL; fi
+          npm run --prefix frontend build
+          # GitHub Pages serves 404.html for unknown paths; the app's router takes it from there.
+          cp frontend/dist/index.html frontend/dist/404.html
+
+      - name: Add the latest test report to the site
+        if: github.event_name != 'pull_request'
+        run: |
+          if git fetch --depth 1 origin test-history 2>/dev/null; then
+            mkdir -p frontend/dist/reports
+            git archive FETCH_HEAD latest | tar -x -C frontend/dist/reports --strip-components=1 || true
+          fi
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Stage 5 - Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  e2e:
+    name: Live Selenium E2E
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE_URL: ${{ needs.deploy.outputs.page_url }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+      RESULTS_DIR: ${{ github.workspace }}/Test Results
+      HISTORY_FILE: ${{ github.workspace }}/history/history.json
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Install test tools
+        run: pip install -r automation/requirements.txt
+
+      - name: Install Chrome and ChromeDriver
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          install-chromedriver: true
+
+      - name: Stage 6 and 7 - Wait for and verify the deployment
+        id: verify
+        working-directory: automation
+        run: python utils/verify_deployment.py
+
+      - name: Stage 8 - Run Selenium E2E tests
+        id: tests
+        continue-on-error: true
+        working-directory: automation
+        env:
+          CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
+          CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
+        run: |
+          start=$(date +%s)
+          python -m pytest -n 4 --dist load --reruns 1 --reruns-delay 3 || true
+          echo "E2E_WALL_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Load result history
+        run: |
+          mkdir -p history
+          if git fetch --depth 1 origin test-history 2>/dev/null; then
+            git show FETCH_HEAD:history.json > history/history.json 2>/dev/null || true
+          fi
+
+      - name: Stage 9, 10 and 12 - Generate reports, Excel files and job summary
+        id: reports
+        working-directory: automation
+        env:
+          DEPLOY_STATUS: ${{ steps.verify.outcome }}
+          BUILD_STATUS: success
+        run: python reports/generate_reports.py
+
+      - name: Stage 11 - Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results-${{ github.run_number }}
+          path: Test Results/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Stage 13 - Store historical results
+        if: always() && github.ref == 'refs/heads/main' && steps.reports.outcome != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tmp=$(mktemp -d)
+          if git fetch --depth 1 origin test-history 2>/dev/null; then git worktree add "$tmp" FETCH_HEAD; else git worktree add --detach "$tmp"; (cd "$tmp" && git checkout --orphan test-history && git rm -rfq .); fi
+          cp history/history.json "$tmp/history.json" 2>/dev/null || cp "Test Results/history.json" "$tmp/history.json"
+          mkdir -p "$tmp/runs/${{ github.run_number }}" "$tmp/latest"
+          cp -r "Test Results/JSON" "Test Results/Summary" "$tmp/runs/${{ github.run_number }}/"
+          rm -rf "$tmp/latest" && mkdir -p "$tmp/latest" && cp -r "Test Results/HTML" "Test Results/Summary" "Test Results/JSON" "$tmp/latest/"
+          cp -r "Test Results/Screenshots" "$tmp/latest/" 2>/dev/null || true
+          cd "$tmp"
+          git add -A
+          git commit -qm "E2E results for run ${{ github.run_number }} (${GITHUB_SHA::7})" || exit 0
+          git push origin HEAD:test-history

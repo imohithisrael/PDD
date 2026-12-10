@@ -1,0 +1,71 @@
+# Render blueprint for the two server parts of GutGenome. The web app itself is served by GitHub Pages.
+# In Render: New > Blueprint, pick this repository, then fill in the values marked "sync: false".
+# MongoDB comes from MongoDB Atlas (free M0 cluster); paste its connection string as MONGO_URI.
+services:
+  - type: web
+    name: gutgenome-ai
+    runtime: docker
+    rootDir: ai-service
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: AI_SERVICE_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "1"
+
+  - type: web
+    name: gutgenome-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false # for example https://<your-github-user>.github.io
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none # the web app (github.io) and the API (onrender.com) are different sites
+      - key: TRUST_PROXY
+        value: "1"
+      # The live E2E suite signs in many times from one GitHub runner, so these are higher than the
+      # code defaults (30 and 3000). Lower them again if the E2E job is switched off.
+      - key: AUTH_RATE_LIMIT
+        value: "150"
+      - key: API_RATE_LIMIT
+        value: "20000"
+      - key: AI_SERVICE_TIMEOUT_MS
+        value: "20000" # the free AI instance can take a while to wake up
+      - key: AI_SERVICE_URL
+        sync: false # the AI service's public address, for example https://gutgenome-ai.onrender.com
+      # Demo: the presenter's login is built on start-up and kept current; visitors get private copies.
+      - key: DEMO_AUTO_SEED
+        value: "true"
+      - key: DEMO_EMAIL
+        value: demo@gutgenome.local
+      - key: DEMO_PASSWORD
+        sync: false # pick one (8+ characters) and keep it for the presentation
+      # Atlas M0 holds 512 MB. A sandbox is about 1,200 records (under 1 MB), so 40 at once stays far below that.
+      - key: DEMO_SANDBOX_MAX
+        value: "40"
+      # The live E2E suite starts a handful of demos from one runner.
+      - key: DEMO_RATE_LIMIT
+        value: "20"
+      - key: APP_URL
+        sync: false # the web app's address, for example https://<user>.github.io/<repo>
+      - key: SMTP_URL
+        sync: false # optional: a mail server URL so password reset links are emailed
+      - key: AI_SERVICE_KEY
+        fromService:
+          type: web
+          name: gutgenome-ai
+          envVarKey: AI_SERVICE_KEY

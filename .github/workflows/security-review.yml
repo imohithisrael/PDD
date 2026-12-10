@@ -1,0 +1,141 @@
+# Security review: static analysis, secret and dependency scans, then the API security suite and a
+# baseline load test against a fresh Docker Compose stack. Reports land in "Vulnerability Test Results".
+# The job fails only when a Critical finding or a Critical dependency advisory is open.
+name: Security review
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # every Monday, to catch new advisories
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      API_URL: http://localhost:5000
+      AI_URL: http://localhost:8000
+      RES: security/results
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history for the secret scan
+
+      - name: Detect the backend stack
+        run: |
+          {
+            echo "## Detected stack"
+            test -f backend/package.json && echo "- API: Node.js $(jq -r '.dependencies.express' backend/package.json | tr -d '^') Express, Mongoose $(jq -r '.dependencies.mongoose' backend/package.json | tr -d '^')"
+            test -f ai-service/requirements.txt && echo "- AI service: Python, $(grep -i '^flask==' ai-service/requirements.txt), $(grep -i '^scikit-learn==' ai-service/requirements.txt)"
+            test -f frontend/package.json && echo "- Web: React $(jq -r '.dependencies.react' frontend/package.json | tr -d '^'), Vite"
+            echo "- Database: MongoDB (Docker Compose uses mongo:7)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: Install
+        run: |
+          npm ci --prefix backend
+          npm ci --prefix frontend
+          pip install -r security/requirements.txt pip-audit semgrep
+          mkdir -p "$RES"
+
+      - name: Unit tests
+        run: |
+          npm run --prefix backend test:unit
+          npm test --prefix frontend
+          pip install -r ai-service/requirements.txt && (cd ai-service && python -m pytest -q)
+
+      - name: Semgrep (public packs and project rules)
+        run: semgrep scan --config p/default --config p/nodejs --config p/python --config security/semgrep-rules.yml --metrics=off --json -o "$RES/semgrep.json" backend/src frontend/src ai-service/app || true
+
+      - name: Gitleaks (secrets in history)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git . --no-banner --report-format json --report-path "$RES/gitleaks.json" || true
+
+      - name: Trivy (dependencies and misconfiguration)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          format: json
+          output: security/results/trivy.json
+          exit-code: "0"
+
+      - name: npm audit and pip-audit
+        run: |
+          (cd backend && npm audit --json > "../$RES/npm-audit-backend.json") || true
+          (cd frontend && npm audit --json > "../$RES/npm-audit-frontend.json") || true
+          pip-audit -r ai-service/requirements.txt -f json -o "$RES/pip-audit.json" || true
+
+      - name: Dependency review (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: critical
+
+      - name: Start the stack
+        run: |
+          cat > .env <<ENV
+          JWT_ACCESS_SECRET=$(openssl rand -hex 32)
+          AI_SERVICE_KEY=$(openssl rand -hex 24)
+          MONGO_ROOT_PASSWORD=$(openssl rand -hex 16)
+          CLIENT_ORIGIN=http://localhost:8080
+          COOKIE_SECURE=false
+          AUTH_RATE_LIMIT=500
+          API_RATE_LIMIT=1000000
+          DEMO_RATE_LIMIT=500
+          DEMO_PASSWORD=Demo-$(openssl rand -hex 6)
+          DEMO_AUTO_SEED=true
+          ENV
+          # Expose the API and AI ports to the runner for the tests (not done in normal use).
+          cat > docker-compose.ci.yml <<'YML'
+          services:
+            backend:
+              ports: ["5000:5000"]
+            ai-service:
+              ports: ["8000:8000"]
+          YML
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml up --build -d --wait
+          echo "AI_KEY=$(grep AI_SERVICE_KEY .env | cut -d= -f2)" >> "$GITHUB_ENV"
+          echo "DEMO_PASSWORD=$(grep DEMO_PASSWORD .env | cut -d= -f2)" >> "$GITHUB_ENV"
+
+      - name: API security, functional and performance tests
+        run: WRITE_PUBLIC=1 bash security/run_security_tests.sh
+
+      - name: Load tests (k6 baseline, stress, spike, short endurance)
+        run: |
+          curl -sSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar -xz --strip-components=1 k6-v1.4.2-linux-amd64/k6
+          for p in baseline stress spike; do ./k6 run -e API_URL=$API_URL -e SCENARIO=$p --summary-export $RES/k6-$p.json security/load/k6-load-test.js || true; done
+          ./k6 run -e API_URL=$API_URL -e SCENARIO=endurance -e DURATION=10m --summary-export $RES/k6-endurance.json security/load/k6-load-test.js || true
+
+      - name: Build reports
+        id: reports
+        run: python security/build_reports.py
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vulnerability-test-results-${{ github.run_number }}
+          path: |
+            Vulnerability Test Results/
+            security/results/
+          retention-days: 30
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v

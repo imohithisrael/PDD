@@ -1,0 +1,27 @@
+{
+  "name": "GutGenome",
+  "short_name": "GutGenome",
+  "description": "Log Indian meals, symptoms, sleep and stress, and see your own digestive patterns.",
+  "id": "./",
+  "start_url": "./app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F8FAF8",
+  "theme_color": "#14532D",
+  "categories": ["health", "lifestyle", "food"],
+  "lang": "en-IN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-wide.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Overview with gut score, meals and symptoms" },
+    { "src": "icons/screenshot-phone.jpg", "sizes": "390x844", "type": "image/jpeg", "form_factor": "narrow", "label": "Food guide on a phone" }
+  ],
+  "shortcuts": [
+    { "name": "Log a meal", "url": "./app/meals", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Log a symptom", "url": "./app/symptoms", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
