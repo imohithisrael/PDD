@@ -5,8 +5,10 @@
 #   Settings > Actions > General > Workflow permissions: Read and write
 #   Settings > Secrets and variables > Actions > Variables:
 #       API_URL   the deployed API, for example https://gutgenome-api.onrender.com  (see render.yaml)
+#       SITE_BASE optional. Set it to / when the site runs on its own domain (for example gutgenome.in)
 #   Optional secret E2E_PASSWORD for the throwaway test accounts (a default is used otherwise).
-# The API must list https://<user>.github.io in CLIENT_ORIGIN, or the browser blocks its requests.
+# The API must list the site's address (https://<user>.github.io or your own domain) in CLIENT_ORIGIN,
+# or the browser blocks its requests.
 name: Deploy and test
 
 on:
@@ -66,7 +68,7 @@ jobs:
 
       - name: Stage 3 - Build the web app
         env:
-          VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          VITE_BASE: ${{ vars.SITE_BASE || format('{0}/', steps.pages.outputs.base_path) }}
           VITE_API_URL: ${{ vars.API_URL && format('{0}/api/v1', vars.API_URL) || '' }}
         run: |
           if [ -z "$VITE_API_URL" ]; then unset VITE_API_URL; fi

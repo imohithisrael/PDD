@@ -58,6 +58,21 @@ The blueprint generates `JWT_ACCESS_SECRET` and `AI_SERVICE_KEY` (the AI service
 
 Push to `main`. The `Deploy and test` workflow builds the site with `VITE_BASE=/<repo>/` and `VITE_API_URL=<API_URL>/api/v1`, copies `index.html` to `404.html` so deep links work, deploys, verifies and runs the live tests.
 
+### 4. Own domain (optional)
+The live copy runs on `gutgenome.in`, bought on GoDaddy. DNS records there:
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (GitHub Pages) |
+| CNAME | `www` | `<your-github-user>.github.io` |
+| CNAME | `api` | `gutgenome-api.onrender.com` |
+
+Then:
+- GitHub: Settings > Pages > Custom domain = `gutgenome.in`, and tick Enforce HTTPS once the certificate is ready
+- GitHub variables: `API_URL` = `https://api.gutgenome.in` and `SITE_BASE` = `/` (the site now sits at the root, not under `/<repo>/`)
+- Render: add `api.gutgenome.in` under the API's Custom Domains and press Verify
+- Render environment: `CLIENT_ORIGIN` = `https://gutgenome.in,https://www.gutgenome.in`, `APP_URL` = `https://gutgenome.in`
+
 ### Demo account on the hosted database
 With `DEMO_AUTO_SEED=true` (set by the blueprint) and `DEMO_PASSWORD` filled in, the API builds the shared demo login on its first start and rebuilds it once a day when nobody is signed in to it. To build it by hand from your computer instead, with the Atlas connection string:
 
