@@ -28,6 +28,8 @@ def check(name: str, ok: bool, detail: str = "", essential: bool = True):
 
 
 def get(url: str, tries: int = 12, wait: int = 10, **kw) -> requests.Response | None:
+    # A Response is falsy for 4xx codes, so callers compare with None. GitHub Pages answers deep links
+    # with status 404 and the app shell (404.html), which is the expected result there.
     for i in range(tries):
         try:
             r = requests.get(url, timeout=30, **kw)
@@ -40,7 +42,7 @@ def get(url: str, tries: int = 12, wait: int = 10, **kw) -> requests.Response | 
 
 
 home = get(BASE_URL)
-check("Home page returns HTTP 200", bool(home and home.status_code == 200), f"status {home.status_code if home else 'no answer'}")
+check("Home page returns HTTP 200", bool(home is not None and home.status_code == 200), f"status {home.status_code if home is not None else 'no answer'}")
 if home is not None and home.status_code == 200:
     body = home.text
     check("App shell present", '<div id="root"></div>' in body)
@@ -49,14 +51,14 @@ if home is not None and home.status_code == 200:
     for a in assets:
         r = get(urljoin(BASE_URL, a), tries=3)
         kind = "text/css" if a.endswith(".css") else "javascript"
-        check(f"Asset loads: {a}", bool(r and r.status_code == 200 and kind in r.headers.get("content-type", "")), f"status {r.status_code if r else 'none'}")
+        check(f"Asset loads: {a}", bool(r is not None and r.status_code == 200 and kind in r.headers.get("content-type", "")), f"status {r.status_code if r is not None else 'none'}")
     deep = get(BASE_URL + "app/meals", tries=3)
-    check("Deep links are served by the 404.html fallback", bool(deep and '<div id="root"></div>' in deep.text), f"status {deep.status_code if deep else 'none'}")
+    check("Deep links are served by the 404.html fallback", bool(deep is not None and '<div id="root"></div>' in deep.text), f"status {deep.status_code if deep is not None else 'none'}")
 
 if API_URL:
     health = get(API_URL + "/health", tries=20, wait=10)
-    check("API /health answers ok", bool(health and health.status_code == 200 and health.json().get("status") == "ok"),
-          f"{health.status_code if health else 'no answer'} {health.text[:80] if health else ''}")
+    check("API /health answers ok", bool(health is not None and health.status_code == 200 and health.json().get("status") == "ok"),
+          f"{health.status_code if health is not None else 'no answer'} {health.text[:80] if health is not None else ''}")
     origin = "{0.scheme}://{0.netloc}".format(urlparse(BASE_URL))
     try:
         pre = requests.options(API_URL + "/api/v1/auth/login", headers={"Origin": origin, "Access-Control-Request-Method": "POST",
