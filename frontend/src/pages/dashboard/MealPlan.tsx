@@ -7,7 +7,7 @@ import { PageHeader } from '../../components/common/PageHeader';
 import { QueryState } from '../../components/common/States';
 import { useAuth } from '../../context/AuthContext';
 import { MealForm } from '../../features/forms';
-import { useBadges } from '../../hooks/useData';
+import { useBadges, useFoods } from '../../hooks/useData';
 import { get } from '../../services/api';
 import type { Meal } from '../../types';
 import { sentence } from '../../utils/format';
@@ -20,6 +20,9 @@ export default function MealPlan() {
   const [variant, setVariant] = useState(0);
   const [logging, setLogging] = useState<any>(null);
   const badges = useBadges();
+  const foods = useFoods();
+  // The plan lists left-out foods by id; show their names.
+  const nameOf = (id: string) => foods.data?.find((f) => f.id === id)?.name ?? id;
   const q = useQuery({ queryKey: ['meal-plan', lowFodmap, excludeTriggers, variant], queryFn: () => get('/meal-plan', { lowFodmap, excludeTriggers, variant }) });
   return (
     <>
@@ -36,7 +39,7 @@ export default function MealPlan() {
               <span>Diet: {sentence(p.dietType)}</span>
               <span className="num">About {p.dayTotals.kcal} kcal, {p.dayTotals.proteinG} g protein, {p.dayTotals.fibreG} g fibre</span>
               <span className="num">{p.plantCount} different plants</span>
-              {p.excludedTriggers.length > 0 && <span>Left out: {p.excludedTriggers.join(', ')}</span>}
+              {p.excludedTriggers.length > 0 && <span>Left out: {p.excludedTriggers.map(nameOf).join(', ')}</span>}
               {excludeTriggers && !p.personalised && <span>Personal triggers are unavailable right now.</span>}
             </div>
             <ol className="divide-y divide-line rounded-md border border-line bg-surface">
