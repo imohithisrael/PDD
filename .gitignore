@@ -19,3 +19,8 @@ automation/screenshots/*.png
 automation/logs/
 security/results/
 frontend/scripts/food-art/sheet.html
+appium/reports/raw/
+appium/screenshots/*.png
+appium/logs/*.log
+appium/infra-status.txt
+appium/device-info.json

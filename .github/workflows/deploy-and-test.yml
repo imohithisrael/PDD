@@ -66,23 +66,11 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
-      - name: Stage 3 - Build the web app
-        env:
-          VITE_BASE: ${{ vars.SITE_BASE || format('{0}/', steps.pages.outputs.base_path) }}
-          VITE_API_URL: ${{ vars.API_URL && format('{0}/api/v1', vars.API_URL) || '' }}
-        run: |
-          if [ -z "$VITE_API_URL" ]; then unset VITE_API_URL; fi
-          npm run --prefix frontend build
-          # GitHub Pages serves 404.html for unknown paths; the app's router takes it from there.
-          cp frontend/dist/index.html frontend/dist/404.html
-
-      - name: Add the latest test report to the site
-        if: github.event_name != 'pull_request'
-        run: |
-          if git fetch --depth 1 origin test-history 2>/dev/null; then
-            mkdir -p frontend/dist/reports
-            git archive FETCH_HEAD latest | tar -x -C frontend/dist/reports --strip-components=1 || true
-          fi
+      - name: Stage 3 - Build the web app (with the latest web and Android test reports)
+        uses: ./.github/actions/build-site
+        with:
+          site-base: ${{ vars.SITE_BASE || format('{0}/', steps.pages.outputs.base_path) }}
+          api-url: ${{ vars.API_URL }}
 
       - name: Upload site
         if: github.event_name != 'pull_request'
@@ -189,4 +177,9 @@ jobs:
           cd "$tmp"
           git add -A
           git commit -qm "E2E results for run ${{ github.run_number }} (${GITHUB_SHA::7})" || exit 0
-          git push origin HEAD:test-history
+          # The Android workflow writes to the same branch, so retry on top of its latest push if needed.
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:test-history && exit 0
+            sleep $((i * 5)); git fetch origin test-history && git rebase -q FETCH_HEAD
+          done
+          exit 1
