@@ -2,7 +2,7 @@
 
 AI digestive and microbiome intelligence platform, built around Indian food.
 
-GutGenome is a full-stack web app where a user logs meals, symptoms, water, sleep, mood, stool and cravings. It works out a gut score, finds which foods and habits line up with that person's bad days, and explains every result: where it came from, how much data it used, and what it cannot tell you. It is an undergraduate bioinformatics project (PPD final product) at SIMATS Engineering.
+GutGenome is a full-stack web and phone app where a user logs meals, symptoms, water, sleep, mood, stool and cravings. It works out a gut score, finds which foods and habits line up with that person's bad days, and explains every result: where it came from, how much data it used, and what it cannot tell you. It is an undergraduate bioinformatics project (PPD final product) at SIMATS Engineering.
 
 > GutGenome is an educational and experimental digestive wellness tracking platform. Its calculations, recommendations and predictions are not clinically validated and must not be used to diagnose, treat or prevent medical conditions. Consult a qualified healthcare professional for medical advice.
 
@@ -25,11 +25,13 @@ GutGenome is a full-stack web app where a user logs meals, symptoms, water, slee
 15. [Running the AI service](#15-running-the-ai-service)
 16. [Running MongoDB](#16-running-mongodb)
 17. [Docker](#17-docker)
-18. [Testing](#18-testing)
-19. [Deployment and CI/CD](#19-deployment-and-cicd)
-20. [Known limitations](#20-known-limitations)
-21. [Future enhancements](#21-future-enhancements)
-22. [Explaining the AI features in a viva](#22-explaining-the-ai-features-in-a-viva)
+18. [Phone app (React Native and Expo)](#18-phone-app-react-native-and-expo)
+19. [Running everything from VS Code](#19-running-everything-from-vs-code)
+20. [Testing](#20-testing)
+21. [Deployment and CI/CD](#21-deployment-and-cicd)
+22. [Known limitations](#22-known-limitations)
+23. [Future enhancements](#23-future-enhancements)
+24. [Explaining the AI features in a viva](#24-explaining-the-ai-features-in-a-viva)
 
 ## 1. Introduction
 
@@ -107,6 +109,7 @@ Demo and security
 | Frontend | React 18, Vite, TypeScript, Tailwind CSS, Framer Motion, Recharts, Axios, React Router, React Hook Form, Zod, Lucide, TanStack Query |
 | Backend | Node.js 22, Express 4, TypeScript, MongoDB, Mongoose 8, JWT, bcrypt, Zod, Helmet, express-rate-limit, PDFKit |
 | AI service | Python 3.12, Flask, scikit-learn, NumPy, pandas, joblib, Matplotlib |
+| Phone app | React Native 0.88, Expo SDK 58, Expo Router, TypeScript, TanStack Query, Axios, react-native-svg |
 | Testing | Vitest, Supertest, React Testing Library, Pytest |
 | Deployment | Docker, Docker Compose, nginx |
 
@@ -165,12 +168,17 @@ gutgenome/
     datasets/            synthetic CSV datasets
     saved_models/        trained models, metadata, evaluation plots
     tests/               pytest suite
+  mobile/                React Native (Expo) phone app, every screen of the website built natively
+    app/                 screens, one file per route (Expo Router)
+    src/                 API client, sign-in, theme, shared components, forms, charts
+    assets/food-art/     the same food pictures as PNG files
   automation/            live Selenium E2E suite (486 cases), page objects, report generator
   security/              API security, functional and load tests, findings, report builder
   database/              seed and documentation notes
   docs/                  architecture, schema, API, models, testing, deployment
   scripts/               one-step Docker setup for Windows
-  .github/workflows/     deploy-and-test.yml (Pages + live E2E), security-review.yml
+  .vscode/               tasks for starting each part from VS Code
+  .github/workflows/     deploy-and-test.yml (Pages + live E2E), security-review.yml, mobile.yml (phone app)
   docker-compose.yml
   render.yaml            Render blueprint for the API and the AI service
   .env.example
@@ -360,7 +368,51 @@ The web container now runs nginx as a normal user on port 8080 inside the contai
 
 Production notes (https, secrets, backups) are in [docs/deployment.md](docs/deployment.md).
 
-## 18. Testing
+## 18. Phone app (React Native and Expo)
+
+The `mobile/` folder is the same app for Android and iPhone, written in React Native with Expo. Every page of the website has a native screen: logging, the dashboard, insights, the simulator, AI predictions, reports and settings. It talks to the same API, so an account works on both, and the demo button works here too.
+
+You only need the Expo Go app on the phone (free on the Play Store and App Store). There is no APK to install.
+
+### Open it from a QR code on your laptop
+
+```powershell
+cd mobile
+npm install
+npx expo start
+```
+
+A QR code appears in the terminal. On Android, scan it inside Expo Go. On iPhone, scan it with the Camera app. The phone and the laptop need to be on the same Wi-Fi. If they are not (college Wi-Fi often blocks this), use `npx expo start --tunnel` instead.
+
+By default the app uses the live API at `https://api.gutgenome.in`. To point it at an API running on your laptop, start it with `$env:EXPO_PUBLIC_API_URL="http://<laptop IP>:5000/api/v1"; npx expo start`.
+
+### Open it any time, with the laptop off
+
+The `Phone app` workflow publishes the app to Expo's servers on every push to `main` and puts a QR code in the run's summary page. That QR code keeps working whether or not the laptop is on. It needs a free Expo account once:
+
+1. Sign up at expo.dev, then go to Account settings > Access tokens > Create token.
+2. In GitHub: Settings > Secrets and variables > Actions > New repository secret. Name it `EXPO_TOKEN` and paste the token.
+3. Push to `main` (or run the `Phone app` workflow by hand from the Actions tab). Open the run and scan the QR code in its summary.
+
+Without the secret, the workflow still type-checks the app and builds the Android and iPhone bundles. It just skips publishing.
+
+The Expo Go version on the phone has to support SDK 58. If Expo Go says the project is incompatible, update Expo Go from the store.
+
+## 19. Running everything from VS Code
+
+Open the project folder in VS Code and accept the recommended extensions when it asks. Then use Terminal > Run Task:
+
+| Task | What it does |
+|---|---|
+| 1. Install everything (first time) | Installs packages for the API, website, phone app and AI service |
+| 2. Website + API + AI + database (Docker) | Starts the full stack on http://localhost:8080 |
+| 3. Phone app: show QR code (same Wi-Fi) | Runs `npx expo start` and shows the QR code |
+| 4. Phone app: show QR code (any network, tunnel) | Same, through a tunnel |
+| Dev: everything without Docker | Starts the API, the website and the AI service side by side (MongoDB must already be running) |
+| Test: all unit tests | Website, API and AI service tests |
+| Check: phone app types | TypeScript check for the phone app |
+
+## 20. Testing
 
 ```powershell
 cd backend;    npm run test:unit      # 28 tests, no database needed
@@ -378,7 +430,7 @@ Two larger suites run against deployed copies of the app:
 
 See [docs/testing-report.md](docs/testing-report.md) for what was run and the results.
 
-## 19. Deployment and CI/CD
+## 21. Deployment and CI/CD
 
 The web app is a static site, so it goes on **GitHub Pages**. The API and the AI service go on **Render** (free tier) with **MongoDB Atlas** (free M0 cluster).
 
@@ -386,11 +438,12 @@ The web app is a static site, so it goes on **GitHub Pages**. The API and the AI
 2. In Render choose New > Blueprint and pick this repository. `render.yaml` creates `gutgenome-api` and `gutgenome-ai`. Fill in `MONGO_URI`, `CLIENT_ORIGIN` (`https://<your-user>.github.io`), `AI_SERVICE_URL` (the AI service's address), `APP_URL` (the full web app address) and `DEMO_PASSWORD` (the presenter's demo password). `SMTP_URL` is optional and turns on password reset emails.
 3. In GitHub: Settings > Pages > Source: GitHub Actions; Settings > Actions > General > Workflow permissions: Read and write; Settings > Secrets and variables > Actions > Variables: `API_URL` = the API's Render address.
 4. Push to `main`. The `Deploy and test` workflow builds the site with the right base path and API address, deploys it, checks it is live, runs the Selenium suite against it, uploads the reports (kept 30 days), writes a job summary and keeps a history on the `test-history` branch. The latest report is also published at `<site>/reports/HTML/dashboard.html`.
-5. The `Security review` workflow runs on every push and every Monday: Semgrep, Gitleaks, Trivy, npm audit, pip-audit, dependency review on pull requests, unit tests, the API security suite and k6 load tests against a fresh Docker Compose stack. It fails only when something Critical is open.
+5. The `Phone app` workflow type-checks and bundles the phone app, then publishes it for Expo Go when `EXPO_TOKEN` is set (see section 18).
+6. The `Security review` workflow runs on every push and every Monday: Semgrep, Gitleaks, Trivy, npm audit, pip-audit, dependency review on pull requests, unit tests, the API security suite and k6 load tests against a fresh Docker Compose stack. It fails only when something Critical is open.
 
 More detail, including troubleshooting, is in [automation/README.md](automation/README.md) and [docs/deployment.md](docs/deployment.md).
 
-## 20. Known limitations
+## 22. Known limitations
 
 - Nutrition values and FODMAP levels are hand-entered estimates. Nutrition should be checked against IFCT 2017 before any serious use.
 - The trained models learned from synthetic data. They show that the pipeline works; they say nothing about real biology.
@@ -401,7 +454,7 @@ More detail, including troubleshooting, is in [automation/README.md](automation/
 - Correlations and food associations need weeks of records before they mean much, and they show association, not cause.
 - The app does not measure gut bacteria, absorption, inflammation or "gut age", and does not try to.
 
-## 21. Future enhancements
+## 23. Future enhancements
 
 - Real microbiome data: import a stool sequencing report (for example 16S results) and show measured diversity next to the habit data.
 - Lab-tested FODMAP values for Indian dishes as that research appears.
@@ -410,7 +463,7 @@ More detail, including troubleshooting, is in [automation/README.md](automation/
 - Dietitian sharing with permission controls.
 - Retraining the models on consented, anonymised real records, with a proper ethics review.
 
-## 22. Explaining the AI features in a viva
+## 24. Explaining the AI features in a viva
 
 A short script for each feature is in [docs/ai-model-documentation.md](docs/ai-model-documentation.md#viva-notes). The one-line versions:
 

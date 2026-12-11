@@ -1,0 +1,80 @@
+{
+  // Terminal > Run Task... (or Ctrl+Shift+P, "Tasks: Run Task") lists these.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Install everything (first time)",
+      "type": "shell",
+      "command": "npm ci --prefix backend; npm ci --prefix frontend; npm ci --prefix mobile; cd ai-service; python -m venv .venv; .venv/Scripts/python -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Website + API + AI + database (Docker)",
+      "detail": "Opens on http://localhost:8080. Needs Docker Desktop running.",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File scripts/docker-setup.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Phone app: show QR code (same Wi-Fi)",
+      "detail": "Scan the QR code with the Expo Go app (iPhone: the Camera app). Uses the live API at api.gutgenome.in.",
+      "type": "shell",
+      "command": "npx expo start",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Phone app: show QR code (any network, tunnel)",
+      "detail": "Use this when the phone and laptop are not on the same Wi-Fi, for example college Wi-Fi that blocks devices from seeing each other.",
+      "type": "shell",
+      "command": "npx expo start --tunnel",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: API (port 5000)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: website (port 5173)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: AI service (port 8000)",
+      "type": "shell",
+      "command": ".venv/Scripts/python app.py",
+      "options": { "cwd": "${workspaceFolder}/ai-service" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev: everything without Docker",
+      "detail": "Starts the API, the website and the AI service side by side. MongoDB must already be running.",
+      "dependsOn": ["Dev: API (port 5000)", "Dev: website (port 5173)", "Dev: AI service (port 8000)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: all unit tests",
+      "type": "shell",
+      "command": "npm test --prefix frontend; npm run test:unit --prefix backend; cd ai-service; .venv/Scripts/python -m pytest -q",
+      "problemMatcher": []
+    },
+    {
+      "label": "Check: phone app types",
+      "type": "shell",
+      "command": "npm run typecheck",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "problemMatcher": "$tsc"
+    }
+  ]
+}
