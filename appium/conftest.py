@@ -23,6 +23,27 @@ log = get_logger()
 STATE = {"who": None, "account": None, "accounts": []}
 
 
+def pytest_collection_modifyitems(config, items):
+    """Runs signed-out tests first, then tests on throwaway accounts, then demo tests, so the app
+    switches accounts as rarely as possible (the demo is started once). Order inside each group is kept."""
+    def group(item):
+        f = set(item.fixturenames)
+        if "demo" in f:
+            return 2
+        if f & {"user", "fresh_user", "unfinished", "other"}:
+            return 1
+        if "signed_out" in f:
+            return 0
+        return None
+    last, keyed = 0, []
+    for i, it in enumerate(items):
+        g = group(it)
+        g = last if g is None else g
+        last = g
+        keyed.append((g, i, it))
+    items[:] = [it for _, _, it in sorted(keyed, key=lambda x: (x[0], x[1]))]
+
+
 @pytest.fixture(scope="session")
 def api_up():
     return api_client.healthy(240)
@@ -84,13 +105,14 @@ def sign_in(driver, acc: api_client.Account):
 
 @pytest.fixture
 def signed_out(driver):
+    p = WelcomePage(driver)
     if STATE["who"] is not None:
         reset_app(driver)
-    else:
-        p = BasePage(driver)
-        if not p.has("Try the demo", timeout=2, scroll=False):
+    elif not p.has("Try the demo", timeout=1, scroll=False):
+        p.deep_link("welcome")
+        if not p.has("Try the demo", timeout=8, scroll=False):
             reset_app(driver)
-    return WelcomePage(driver)
+    return p
 
 
 @pytest.fixture

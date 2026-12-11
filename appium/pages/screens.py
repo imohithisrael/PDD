@@ -57,7 +57,16 @@ class RegisterPage(BasePage):
         self.type("Password", password)
         self.hide_keyboard()
         if agree:
-            self.tap(self.TERMS, contains=True)
+            self.agree()
+        return self
+
+    def switch(self):
+        return self.element_by_class("android.widget.Switch")
+
+    def agree(self):
+        sw = self.switch()
+        if sw.get_attribute("checked") != "true":
+            sw.click()
         return self
 
     def submit(self):
@@ -200,3 +209,16 @@ class SimplePage(BasePage):
     def __init__(self, driver, route: str, title: str):
         super().__init__(driver)
         self.route, self.title = route, title
+
+
+def shown_count(page) -> tuple[int, int]:
+    """Reads 'N of M foods' on the food guide."""
+    import re
+    end = time.time() + 10
+    while time.time() < end:
+        for t in page.texts():
+            m = re.match(r"^\s*(\d+) of (\d+) foods", t)
+            if m:
+                return int(m.group(1)), int(m.group(2))
+        time.sleep(0.5)
+    return -1, -1

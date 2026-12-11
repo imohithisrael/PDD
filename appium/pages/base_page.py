@@ -106,6 +106,12 @@ class BasePage:
         el.click()
         return self
 
+    def element_by_class(self, cls: str, timeout: float | None = None):
+        el = self._find_now(f'new UiSelector().className("{cls}")') or self._find_now(f'{SCROLL}.scrollIntoView(new UiSelector().className("{cls}"))')
+        if el is None:
+            el = self.wait(timeout).until(lambda d: d.find_element(AppiumBy.CLASS_NAME, cls))
+        return el
+
     def by_desc(self, label: str, timeout: float | None = None):
         return self.wait(timeout).until(lambda d: d.find_element(AppiumBy.ACCESSIBILITY_ID, label))
 
