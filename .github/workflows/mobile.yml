@@ -98,7 +98,10 @@ jobs:
         if: env.EXPO_TOKEN != ''
         env:
           MESSAGE: ${{ github.event.head_commit.message || 'Manual publish' }}
-        run: eas update --branch main --environment production --message "$MESSAGE" --non-interactive
+        run: |
+          # The QR code points at the "main" channel, so make sure it exists and serves the "main" branch.
+          eas channel:create main --non-interactive || true
+          eas update --channel main --environment production --message "$MESSAGE" --non-interactive
 
       - name: Show the QR code
         if: env.EXPO_TOKEN != ''
