@@ -1,0 +1,116 @@
+# Phone app (React Native + Expo): check it on every change, then publish it so it opens in Expo Go
+# from a QR code at any time, with no laptop running.
+#
+# Set-up (once):
+#   1. Make a free account on expo.dev, then Account settings > Access tokens > Create token.
+#   2. GitHub: Settings > Secrets and variables > Actions > New repository secret
+#        Name: EXPO_TOKEN   Value: the token from step 1
+# Without the secret, the check job still runs and the publish job is skipped.
+name: Phone app
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/mobile.yml"]
+  pull_request:
+    paths: ["mobile/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  check:
+    name: Type check and bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Bundle for Android and iPhone
+        run: npx expo export --platform android --platform ios --output-dir dist
+      - name: Summary
+        run: |
+          {
+            echo "## Phone app"
+            echo "- Type check passed"
+            echo "- Android and iPhone bundles built: $(du -sh dist | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish to Expo Go (QR code)
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - name: Skip when no Expo token is set
+        if: env.EXPO_TOKEN == ''
+        working-directory: .
+        run: echo "EXPO_TOKEN is not set, so the app is not published. See the set-up note at the top of mobile.yml." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/checkout@v4
+        if: env.EXPO_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.EXPO_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        if: env.EXPO_TOKEN != ''
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Install
+        if: env.EXPO_TOKEN != ''
+        run: npm ci
+
+      - name: Link the Expo project
+        if: env.EXPO_TOKEN != ''
+        run: |
+          # Creates the project on expo.dev the first time and links to it after that.
+          eas init --non-interactive --force
+          node -e "
+            const fs = require('fs');
+            const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            const id = app.expo.extra.eas.projectId;
+            app.expo.updates = { url: 'https://u.expo.dev/' + id };
+            fs.writeFileSync('app.json', JSON.stringify(app, null, 2));
+            fs.appendFileSync(process.env.GITHUB_ENV, 'PROJECT_ID=' + id + '\n');
+            fs.appendFileSync(process.env.GITHUB_ENV, 'RUNTIME=exposdk:' + require('expo/package.json').version.split('.')[0] + '.0.0\n');
+          "
+
+      - name: Publish the update
+        if: env.EXPO_TOKEN != ''
+        env:
+          MESSAGE: ${{ github.event.head_commit.message || 'Manual publish' }}
+        run: eas update --branch main --environment production --message "$MESSAGE" --non-interactive
+
+      - name: Show the QR code
+        if: env.EXPO_TOKEN != ''
+        run: |
+          LINK="exp://u.expo.dev/${PROJECT_ID}?runtime-version=${RUNTIME/:/%3A}&channel-name=main"
+          QR="https://qr.expo.dev/eas-update?slug=exp&projectId=${PROJECT_ID}&runtimeVersion=${RUNTIME}&channel=main"
+          {
+            echo "## Open GutGenome in Expo Go"
+            echo ""
+            echo "Scan with the iPhone Camera app, or with the Expo Go app on Android. It works any time; no laptop needs to be on."
+            echo ""
+            echo "![QR code for Expo Go](${QR})"
+            echo ""
+            echo "Link: \`${LINK}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
