@@ -1,0 +1,76 @@
+# Baseline load test: 100 virtual users sending requests for 1 minute against a fresh copy of the
+# API (Docker Compose), so the live free-tier server is never flooded. The summary shows requests
+# per second and the average, minimum and maximum response times.
+name: k6 Load QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  load:
+    name: Baseline load test (100 users, 1 minute)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the API, AI service and database
+        run: |
+          cat > .env <<ENV
+          JWT_ACCESS_SECRET=$(openssl rand -hex 32)
+          AI_SERVICE_KEY=$(openssl rand -hex 24)
+          MONGO_ROOT_PASSWORD=$(openssl rand -hex 16)
+          CLIENT_ORIGIN=http://localhost:8080
+          COOKIE_SECURE=false
+          AUTH_RATE_LIMIT=5000
+          API_RATE_LIMIT=1000000
+          ENV
+          cat > docker-compose.ci.yml <<'YML'
+          services:
+            backend:
+              ports: ["5000:5000"]
+              environment:
+                TRUST_PROXY: "0"
+          YML
+          docker compose -f docker-compose.yml -f docker-compose.ci.yml up --build -d --wait
+
+      - name: Install k6
+        run: curl -sSL https://github.com/grafana/k6/releases/download/v1.4.2/k6-v1.4.2-linux-amd64.tar.gz | tar -xz --strip-components=1 k6-v1.4.2-linux-amd64/k6
+
+      - name: Run the baseline test
+        run: ./k6 run -e API_URL=http://localhost:5000 -e SCENARIO=baseline --summary-export k6-baseline.json security/load/k6-load-test.js || echo "::warning::Some k6 thresholds were crossed. See the numbers in the summary."
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f k6-baseline.json ] || exit 0
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          m = json.load(open("k6-baseline.json"))["metrics"]
+          d, r = m["http_req_duration"], m["http_reqs"]
+          f = m.get("http_req_failed", {}).get("value", 0)
+          print("## k6 baseline load test")
+          print("100 virtual users, running continuously for 1 minute.\n")
+          print("| Measure | Result |\n|---|---|")
+          print(f"| Total requests | {r['count']} |")
+          print(f"| Requests per second | {r['rate']:.0f} req/sec |")
+          print(f"| Average response time | {d['avg']:.0f} ms |")
+          print(f"| Minimum | {d['min']:.0f} ms |")
+          print(f"| Maximum | {d['max']:.0f} ms |")
+          print(f"| P95 | {d['p(95)']:.0f} ms |")
+          print(f"| P99 | {d['p(99)']:.0f} ms |")
+          print(f"| Error rate | {100 * f:.2f}% |")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-baseline-${{ github.run_number }}
+          path: k6-baseline.json
+          retention-days: 30
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose -f docker-compose.yml -f docker-compose.ci.yml down -v

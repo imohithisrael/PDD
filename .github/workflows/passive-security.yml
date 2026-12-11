@@ -1,0 +1,48 @@
+# Passive security scan of the live site with OWASP ZAP (baseline mode). It only reads pages and
+# checks headers and cookies; it never attacks or changes anything. Findings go to the report and
+# the job summary rather than failing the build.
+name: Passive Security QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  zap:
+    name: OWASP ZAP baseline scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan https://gutgenome.in
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: https://gutgenome.in
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-baseline-report
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## OWASP ZAP baseline scan"
+            echo "Target: https://gutgenome.in (passive checks only)"
+            echo
+            if [ -f report_json.json ]; then
+              python3 -c "
+          import json
+          d = json.load(open('report_json.json'))
+          alerts = [a for s in d.get('site', []) for a in s.get('alerts', [])]
+          names = {'3': 'High', '2': 'Medium', '1': 'Low', '0': 'Informational'}
+          print('| Risk | Alert | Instances |'); print('|---|---|---:|')
+          for a in sorted(alerts, key=lambda a: -int(a['riskcode'])):
+              print(f\"| {names.get(a['riskcode'], a['riskcode'])} | {a['name']} | {len(a.get('instances', []))} |\")
+          print(); print(f'{len(alerts)} alert types. The full HTML report is in the zap-baseline-report artifact.')
+          "
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
