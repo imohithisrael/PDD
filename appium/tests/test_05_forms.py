@@ -8,6 +8,8 @@ M = "Forms"
 
 def sheet(page_cls, driver, button=None):
     p = page_cls(driver).open()
+    if button == "Log mood":
+        p.mood_tab()
     if button:
         p.tap(button)
         p.wait_text("Close")

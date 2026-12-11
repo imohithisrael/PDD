@@ -251,7 +251,10 @@ def main() -> int:
     m = web.metrics(rows)
     ok, why = gate(m, infra)
 
-    history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    try:
+        history = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
+    except json.JSONDecodeError:
+        history = []
     history.append({"build": meta["build"], "date": meta["date"], "commit": meta["commit"], "executed": m["executed"], "passed": m["passed"],
                     "failed": m["failed"], "blocked": m["blocked"], "pass_rate": m["pass_rate"], "gate": ok})
     history = history[-200:]

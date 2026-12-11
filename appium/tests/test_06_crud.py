@@ -16,10 +16,14 @@ def count(user, path):
     return user.count(path)
 
 
+class MoodPage(SleepMoodPage):
+    def open(self, wait_for=None):
+        super().open(wait_for)
+        return self.mood_tab()
+
+
 def mood(driver) -> ListPage:
-    p = SleepMoodPage(driver)
-    p.noun = "mood"
-    return p
+    return MoodPage(driver)
 
 
 # ---------------------------------------------------------------- meals
@@ -148,7 +152,7 @@ def test_sleep_delete(user, driver):
 @c(17, "Create a mood record", "High", ["Log mood", "Mood 4, stress 3", "Save mood"], "'Mood recorded'", data="4/5, stress 3/10")
 def test_mood_create(user, driver):
     p = mood(driver).open()
-    p.tap("Log mood")
+    p.mood_tab().tap("Log mood")
     p.wait_text("Close")
     p.by_desc("Mood 4").click()
     p.by_desc("Stress 3").click()
@@ -327,7 +331,7 @@ def test_analysis_read(user, driver):
     p = SimulatorPage(driver)
     p.deep_link("ai")
     p.wait_text("Digestion comfort")
-    p.tap("History")
+    p.tap_tab("History")
     assert p.by_desc("Delete this saved analysis", 30)
 
 
@@ -336,7 +340,7 @@ def test_analysis_delete(user, driver):
     p = SimulatorPage(driver)
     p.deep_link("ai")
     p.wait_text("Digestion comfort")
-    p.tap("History")
+    p.tap_tab("History")
     p.element("Delete this saved analysis")
     p.by_desc("Delete this saved analysis").click()
     p.wait_text("Delete this saved analysis?")

@@ -120,7 +120,7 @@ def test_ai_digestion(demo, driver):
 @rg(8, "AI bloating trigger search runs", "High", ["AI centre", "Bloating triggers", "Find possible bloating triggers"], "'… Saved to your history.'")
 def test_ai_bloating(demo, driver):
     p = SimplePage(driver, "ai", "AI centre").open("Digestion comfort")
-    p.tap("Bloating triggers")
+    p.tap_tab("Bloating triggers")
     p.tap("Find possible bloating triggers")
     assert p.toast("Saved to your history", timeout=90)
 
@@ -128,7 +128,7 @@ def test_ai_bloating(demo, driver):
 @rg(9, "IBS pattern indicator runs", "High", ["AI centre", "IBS pattern explorer", "Calculate indicator"], "'… Saved to your history.'")
 def test_ai_ibs(demo, driver):
     p = SimplePage(driver, "ai", "AI centre").open("Digestion comfort")
-    p.tap("IBS pattern explorer")
+    p.tap_tab("IBS pattern explorer")
     p.tap("Calculate indicator")
     assert p.toast("Saved to your history", timeout=90)
 

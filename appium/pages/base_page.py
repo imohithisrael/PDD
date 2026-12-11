@@ -34,7 +34,8 @@ def sel_desc_contains(text: str) -> str:
     return f'new UiSelector().descriptionContains("{q(text)}")'
 
 
-SCROLL = 'new UiScrollable(new UiSelector().scrollable(true).instance(0)).setMaxSearchSwipes(12)'
+SCROLL = 'new UiScrollable(new UiSelector().className("android.widget.ScrollView").scrollable(true).instance(0)).setMaxSearchSwipes(12)'
+HSCROLL = 'new UiScrollable(new UiSelector().className("android.widget.HorizontalScrollView").scrollable(true).instance(0)).setAsHorizontalList()'
 
 
 class BasePage:
@@ -111,6 +112,15 @@ class BasePage:
         if el is None:
             el = self.wait(timeout).until(lambda d: d.find_element(AppiumBy.CLASS_NAME, cls))
         return el
+
+    def tap_tab(self, name: str):
+        """Taps a tab in a row of tabs that may scroll sideways."""
+        el = self._find_now(sel_text(name)) or self._find_now(f"{HSCROLL}.scrollIntoView({sel_text(name)})")
+        if el is None:
+            raise NoSuchElementException(f"No tab '{name}'")
+        el.click()
+        time.sleep(0.5)
+        return self
 
     def by_desc(self, label: str, timeout: float | None = None):
         return self.wait(timeout).until(lambda d: d.find_element(AppiumBy.ACCESSIBILITY_ID, label))

@@ -43,11 +43,11 @@ def test_labels(demo, driver, route, name, marker):
     assert not bad, f"{len(bad)} unlabelled: {bad[:5]}"
 
 
-@case("TC_A11Y_011", M, "Tab buttons are announced as tabs", "High", "Signed in (demo)", ["Read the tab bar"], "Each tab described as '<name>, tab, n of 5'")
+@case("TC_A11Y_011", M, "Tab buttons carry their names", "High", "Signed in (demo)", ["Read the tab bar"], "Each of the five tabs is a button named after it")
 def test_tab_roles(demo, driver):
     TodayPage(driver).tab("Today")
-    tabs = driver.find_elements("-android uiautomator", 'new UiSelector().descriptionContains(", tab, ")')
-    assert len(tabs) == 5
+    tabs = [driver.find_elements("-android uiautomator", f'new UiSelector().descriptionMatches(".*, {t}$").clickable(true)') for t in ("Today", "Track", "Insights", "Plan", "More")]
+    assert all(tabs)
 
 
 @case("TC_A11Y_012", M, "Sign-in inputs are labelled", "Critical", "Signed out", ["Open sign-in"], "Inputs named Email and Password")

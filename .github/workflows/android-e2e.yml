@@ -135,7 +135,7 @@ jobs:
       - name: Stage 6 to 13 - Emulator, install, Appium, tests, screenshots and logs
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          DUMP_SCREENS: '1'
+          DUMP_SCREENS: ${{ inputs.dump && '1' || '0' }}
         with:
           api-level: 34
           target: google_apis

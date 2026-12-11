@@ -95,7 +95,7 @@ class TodayPage(BasePage):
         return self
 
     def tab(self, name: str):
-        els = self.d.find_elements("-android uiautomator", f'new UiSelector().descriptionStartsWith("{name}, tab")')
+        els = self.d.find_elements("-android uiautomator", f'new UiSelector().descriptionMatches(".*, {name}$").className("android.view.View")')
         if els:
             els[0].click()
         else:
@@ -165,6 +165,13 @@ class StoolPage(ListPage):
 
 class SleepMoodPage(ListPage):
     route, title, add_label, noun = "sleep-mood", "Sleep and mood", "Log sleep", "sleep"
+
+    def mood_tab(self):
+        """The screen has two tabs; mood records and 'Log mood' are on the second."""
+        self.by_desc("Mood and stress").click()
+        self.wait_text("Log mood")
+        self.noun = "mood"
+        return self
 
 
 class CravingsPage(ListPage):

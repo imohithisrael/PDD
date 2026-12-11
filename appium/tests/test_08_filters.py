@@ -148,7 +148,7 @@ def test_symptom_reset(user, driver):
 @f(17, "Analysis history filter", "Medium", ["AI centre", "History", "Filter by analysis type"], "Options include 'All analyses'")
 def test_ai_filter(user, driver):
     p = AiPage(driver).open()
-    p.tap("History")
+    p.tap_tab("History")
     p.element("Filter by analysis type: ", contains=True).click()
     p.wait_text("Close")
     ok = p.has("All analyses")

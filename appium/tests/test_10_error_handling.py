@@ -229,7 +229,7 @@ def test_long_search(user, driver):
 def test_symbols(user, driver):
     from pages.screens import SleepMoodPage
     p = SleepMoodPage(driver).open()
-    p.tap("Log mood")
+    p.mood_tab().tap("Log mood")
     p.wait_text("Close")
     p.by_desc("Mood 4").click()
     p.by_desc("Stress 2").click()

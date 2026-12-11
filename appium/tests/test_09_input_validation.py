@@ -172,7 +172,7 @@ def test_sleep_letters(user, driver):
 @v(23, "Mood needs both ratings", "High", ["Log mood", "Rate mood only", "Save mood"], "'Rate both mood and stress'")
 def test_mood_one(user, driver):
     p = SleepMoodPage(driver).open()
-    p.tap("Log mood")
+    p.mood_tab().tap("Log mood")
     p.wait_text("Close")
     p.by_desc("Mood 3").click()
     p.save("Save mood")
@@ -183,7 +183,7 @@ def test_mood_one(user, driver):
 @v(24, "Mood with no ratings is refused", "Medium", ["Log mood", "Save mood"], "'Rate both mood and stress'")
 def test_mood_none(user, driver):
     p = SleepMoodPage(driver).open()
-    p.tap("Log mood")
+    p.mood_tab().tap("Log mood")
     p.wait_text("Close")
     p.save("Save mood")
     assert p.has("Rate both mood and stress")
