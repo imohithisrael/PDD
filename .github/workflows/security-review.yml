@@ -48,7 +48,10 @@ jobs:
         run: |
           npm ci --prefix backend
           npm ci --prefix frontend
-          pip install -r security/requirements.txt pip-audit semgrep
+          pip install -r security/requirements.txt
+          # Scanners go in their own environments so their pins never clash with the test packages.
+          pipx install semgrep
+          pipx install pip-audit
           mkdir -p "$RES"
 
       - name: Unit tests
