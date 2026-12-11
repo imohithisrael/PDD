@@ -45,8 +45,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Stage 3 - Set up the Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Stage 3 - Set up the Android SDK (preinstalled on the runner)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - uses: actions/setup-node@v4
         with:

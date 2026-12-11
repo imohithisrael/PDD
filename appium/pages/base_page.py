@@ -201,3 +201,23 @@ class BasePage:
 
     def window(self) -> dict:
         return self.d.get_window_size()
+
+
+def _select(self, label: str, option: str):
+    """Opens a drop-down (shown as a button '<label>: <current>') and picks an option from its sheet."""
+    self.element(f"{label}: ", contains=True).click()
+    self.wait_text("Close")
+    self.tap(option)
+    time.sleep(0.6)
+    return self
+
+
+def _radio(self, option: str):
+    """Taps an option in a row of radio buttons (segmented control)."""
+    self.tap(option)
+    time.sleep(0.3)
+    return self
+
+
+BasePage.select = _select
+BasePage.radio = _radio
