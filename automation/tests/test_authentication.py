@@ -204,7 +204,8 @@ def test_register_duplicate(guest, account):
 @case("AUTH-027", M, "Sign in link on the sign-up page", "Low", "Signed out", ["Open /register", "Click 'Sign in'"], "/login opens")
 def test_register_to_login(guest):
     p = RegisterPage(guest).open()
-    p.click(guest.find_element(By.XPATH, "//main//a[normalize-space(.)='Sign in'] | //div[contains(@class,'max-w-sm')]//a[normalize-space(.)='Sign in']"))
+    # The page is loaded on demand, so wait for the link rather than looking once.
+    p.click(p.clickable(By.XPATH, "//main//a[normalize-space(.)='Sign in'] | //div[contains(@class,'max-w-sm')]//a[normalize-space(.)='Sign in']"))
     assert p.wait_path("login")
 
 

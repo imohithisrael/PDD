@@ -168,5 +168,14 @@ class BasePage:
         except TimeoutException:
             return False
 
-    def no_horizontal_scroll(self) -> bool:
-        return self.d.execute_script("return document.documentElement.scrollWidth <= window.innerWidth + 1")
+    def no_horizontal_scroll(self, settle: float = 5.0) -> bool:
+        """True when the page fits the window. Pictures and fonts that are still loading can widen the page
+        for a moment, so it checks again for a few seconds before saying it does not fit."""
+        script = "return document.documentElement.scrollWidth <= window.innerWidth + 1"
+        end = time.time() + settle
+        while True:
+            if self.d.execute_script(script):
+                return True
+            if time.time() > end:
+                return False
+            time.sleep(0.5)
