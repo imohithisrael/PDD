@@ -98,7 +98,7 @@ jobs:
           MONGO_ROOT_PASSWORD=$(openssl rand -hex 16)
           CLIENT_ORIGIN=http://localhost:8080
           COOKIE_SECURE=false
-          AUTH_RATE_LIMIT=500
+          AUTH_RATE_LIMIT=5000
           API_RATE_LIMIT=1000000
           DEMO_RATE_LIMIT=500
           DEMO_PASSWORD=Demo-$(openssl rand -hex 6)
@@ -109,6 +109,9 @@ jobs:
           services:
             backend:
               ports: ["5000:5000"]
+              environment:
+                # The tests call the API directly on port 5000, not through nginx, so there is no proxy to trust here.
+                TRUST_PROXY: "0"
             ai-service:
               ports: ["8000:8000"]
           YML

@@ -46,7 +46,8 @@ CHROMEDRIVER = os.environ.get("CHROMEDRIVER", "")
 PAGE_BUDGET_MS = int(os.environ.get("PAGE_BUDGET_MS", "5000"))
 # Must match the API's REFRESH_REUSE_GRACE_SECONDS: replays inside this window are allowed on purpose.
 REUSE_GRACE_SECONDS = int(os.environ.get("REUSE_GRACE_SECONDS", "10"))
-TEST_PASSWORD = os.environ.get("E2E_PASSWORD", "E2e-Passw0rd-" + os.environ.get("GITHUB_RUN_ID", "local"))
+# An unset GitHub secret arrives as an empty string, so an empty value also falls back to the default.
+TEST_PASSWORD = os.environ.get("E2E_PASSWORD") or "E2e-Passw0rd-" + os.environ.get("GITHUB_RUN_ID", "local")
 
 
 def url(path: str = "") -> str:
